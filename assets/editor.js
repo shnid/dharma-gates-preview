@@ -487,6 +487,7 @@
     var where = h ? S.textOf(h) : id;
     if (kind === "background") return "Band background: " + where;
     if (kind === "portrait") { var nm = slot.closest(".person"); return "Team photo: " + (nm ? S.textOf(nm.querySelector(".name")) : id); }
+    if (kind === "partner") { var c = slot.closest(".card"), t = c && c.querySelector("h3"); return "Partner photo: " + (t ? S.textOf(t) : id); }
     if (/\.poster$/.test(id)) return "Video poster: " + where;
     return "Photo: " + where;
   }
@@ -1186,7 +1187,8 @@
     quote: ["Quotes", "Quote (testimonial)"],
     number: ["Numbers & dates", "Number (impact numbers and dates)"],
     label: ["Labels & navigation", "Label (navigation, form labels, captions)"],
-    button: ["Buttons", "Button"]
+    button: ["Buttons", "Button"],
+    pillar: ["Three Pillars Graphic Titles", "Three Pillars Graphic Titles (the names on Home's wheel)"]
   };
   Object.keys(ROLE_INFO).forEach(function (r) {
     // the banner has no default of its own: it follows the headings until it's picked (ANI-546)
@@ -1514,7 +1516,8 @@
   function roleOf(n) {
     if (n.closest(".stat b, .rg-day")) return "number";
     if (n.closest(".carousel blockquote")) return "quote";
-    if (n.closest(".btn, .pillar-name, .carousel .ctrls button")) return "button";
+    if (n.closest(".pillar-name")) return "pillar";
+    if (n.closest(".btn, .carousel .ctrls button")) return "button";
     if (n.closest("nav.primary a, label, .field-label, .rg-month, .carousel figcaption, [data-counter]")) return "label";
     if (n.closest(".hero.bleed h1")) return "banner";
     if (n.closest("h1, h2, h3, h4, .person .name, .initials")) return "heading";
@@ -1823,7 +1826,10 @@
   /* ---------- Load edits: the file is untrusted (BRIEF B1, research/13 §6). Valid parts load; everything else is
      skipped and listed; nothing is ever rendered as markup. ---------- */
   var HEX = /^#[0-9a-f]{6}$/i, KEY = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/, ID = /^[a-z0-9][a-z0-9-]{0,80}$/i;
-  var SETTING_VALUES = { impactPage: ["off", "on"], missionVariant: ["text", "photo"], topBar: ["white", "clear"], pillarOrder: S.pillarOrders || ["practice-sangha-dana"] };
+  var SETTING_VALUES = { impactPage: ["off", "on"], missionVariant: ["text", "photo"], topBar: ["white", "clear"], pillarOrder: S.pillarOrders || ["practice-sangha-dana"],
+    // text layout (round 4, site.js LAYOUT)
+    titleAlign: ["left", "center", "right"], titleWidth: ["narrow", "medium", "wide", "full"],
+    textAlign: ["left", "column", "center"], textWidth: ["narrow", "medium", "wide", "full"] };
   function validate(data, ctx) {
     var skipped = [], out = { schema: SCHEMA, colors: {}, fonts: { roles: {}, oneOffs: {}, sizes: {} }, photos: {}, text: {}, testimonials: {}, settings: {}, art: {} };
     var ups = {};

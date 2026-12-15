@@ -63,7 +63,8 @@
   </div>
 </section>
 
-<!-- PILLARS · Deep Practice, Sangha, Dana (R13; round 3): DG's three-stroke brushstroke circle, one stroke per pillar at
+<!-- PILLARS · Lineage, Sangha, Dana (R13; round 3; Lineage replaced Deep Practice in round 4, so its ids still say
+     "practice"): DG's three-stroke brushstroke circle, one stroke per pillar at
      12, 4 and 8 o'clock (the switcher's Pillar wheel setting picks which goes where). The names are the tab buttons; each
      stroke acts as its name's button (site.js). Without scripts the three show side by side. -->
 <section id="pillars">
@@ -79,14 +80,14 @@
           <g class="pw-sector" data-sector="left" data-for="pillar-tab-dana"><rect class="pw-ink" width="966" height="918" mask="url(#pw-ink)" clip-path="url(#pw-clip-left)"/><path class="hit" d="M520.7 997.7A540 540 0 0 1 6.2 205.5L226.9 322.9A290 290 0 0 0 503.2 748.3Z"/></g>
         </svg>
         <div class="pillar-tabs" role="tablist" aria-label="Our three pillars">
-          <button data-edit="home.pillars.1.name" type="button" class="pillar-name" role="tab" id="pillar-tab-practice" aria-controls="pillar-practice" aria-selected="true" data-pos="top">Deep Practice</button>
+          <button data-edit="home.pillars.1.name" type="button" class="pillar-name" role="tab" id="pillar-tab-practice" aria-controls="pillar-practice" aria-selected="true" data-pos="top">Lineage</button>
           <button data-edit="home.pillars.2.name" type="button" class="pillar-name" role="tab" id="pillar-tab-sangha" aria-controls="pillar-sangha" aria-selected="false" tabindex="-1" data-pos="right">Sangha</button>
           <button data-edit="home.pillars.3.name" type="button" class="pillar-name" role="tab" id="pillar-tab-dana" aria-controls="pillar-dana" aria-selected="false" tabindex="-1" data-pos="left">Dana</button>
         </div>
       </div>
       <div class="pillar-panels">
         <div class="pillar-panel is-shown" role="tabpanel" id="pillar-practice" aria-labelledby="pillar-tab-practice" tabindex="0">
-          <h3 data-edit="home.pillars.1.title">Deep Practice</h3>
+          <h3 data-edit="home.pillars.1.title">Lineage</h3>
           <p data-edit="home.pillars.1.body">Dharma Gates offers young adults ages 18–35 immersive, introductory meditation retreats in a range of Buddhist traditions. Every teacher we work with is highly experienced and authorized to teach within their lineage, so newcomers can begin deep practice with guidance they can trust.</p>
           <div class="pillar-photos">
             <figure data-photo-slot="home.pillars.1.photo.1" data-aspect-desktop="1/1" data-aspect-phone="1/1" class="frame" style="--focus: 50% 55%"><img src="assets/img/circle-hall-640.jpg" srcset="assets/img/circle-hall-640.jpg 640w, assets/img/circle-hall-1280.jpg 1280w" sizes="(min-width: 1024px) 330px, 50vw" width="640" height="480" loading="lazy" alt="Retreat participants seated in a circle on cushions in a meditation hall"></figure>
@@ -125,6 +126,27 @@
       <div class="stat"><b data-edit="home.impact.4.number" data-count>160+</b><span data-edit="home.impact.4.label">young people offered advising around residential monastic practice and other retreat opportunities</span></div>
     </div>
     <p class="stats-links"><a data-edit="home.impact.link.1" href="https://drive.google.com/file/d/1kafeKZ0UKrEHHXqKRH3snNZaPnFQyqST/view?usp=sharing" rel="noopener">Read the 2025 Annual Report →</a><a data-edit="home.impact.link.2" href="impact.html" data-impact-only>See Our Impact →</a></p>
+  </div>
+</section>
+
+<!-- PARTNERS · Monasteries & Centers We've Partnered With (round 4): the nine centers from Monastic Advising, with the
+     same photo spots (a photo picked on either page shows on both), and a link there. -->
+<section id="partners">
+  <div class="wrap">
+    <h2 data-edit="home.partners.title">Monasteries &amp; Centers We've Partnered With</h2>
+    <p class="dg-note">The same nine centers as Monastic Advising. Each can have a small photo: Edit this page, then Change photo on its card.</p>
+    <div class="partners">
+      <div class="card"><span data-photo-slot="partners.zen-mountain-monastery" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">ZMM</span></span><h3 data-edit="home.partners.card.1.title">Zen Mountain Monastery</h3><p data-edit="home.partners.card.1.place" class="place">Mt Tremper, NY</p></div>
+      <div class="card"><span data-photo-slot="partners.natural-dharma-fellowship" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">NDF</span></span><h3 data-edit="home.partners.card.2.title">Natural Dharma Fellowship</h3><p data-edit="home.partners.card.2.place" class="place">Wonderwell Mountain Refuge, NH</p></div>
+      <div class="card"><span data-photo-slot="partners.drikung-dharmakirti-urban-dharma" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">DD</span></span><h3 data-edit="home.partners.card.3.title">Drikung Dharmakirti / Urban Dharma</h3></div>
+      <div class="card"><span data-photo-slot="partners.barre-center-for-buddhist-studies" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">BCBS</span></span><h3 data-edit="home.partners.card.4.title">Barre Center for Buddhist Studies</h3><p data-edit="home.partners.card.4.place" class="place">MA</p></div>
+      <div class="card"><span data-photo-slot="partners.great-vow-zen-monastery" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">GV</span></span><h3 data-edit="home.partners.card.5.title">Great Vow Zen Monastery</h3><p data-edit="home.partners.card.5.place" class="place">Clatskanie, OR</p></div>
+      <div class="card"><span data-photo-slot="partners.boulder-zen-center" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">BZC</span></span><h3 data-edit="home.partners.card.6.title">Boulder Zen Center</h3><p data-edit="home.partners.card.6.place" class="place">Boulder, CO</p></div>
+      <div class="card"><span data-photo-slot="partners.padma-samye-ling" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">PSL</span></span><h3 data-edit="home.partners.card.7.title">Padma Samye Ling</h3><p data-edit="home.partners.card.7.place" class="place">NY</p></div>
+      <div class="card"><span data-photo-slot="partners.tallahassee-chan-center" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">TCC</span></span><h3 data-edit="home.partners.card.8.title">Tallahassee Chan Center</h3><p data-edit="home.partners.card.8.place" class="place">FL</p></div>
+      <div class="card"><span data-photo-slot="partners.woljeongsa-temple" data-aspect-desktop="3/2" data-aspect-phone="3/2" data-photo-kind="partner" class="ph"><span class="initials" aria-hidden="true">WT</span></span><h3 data-edit="home.partners.card.9.title">Woljeongsa Temple</h3><p data-edit="home.partners.card.9.place" class="place">Pyeongchang, Korea</p></div>
+    </div>
+    <p class="more-link-row"><a data-edit="home.partners.link" class="more-link" href="monastic-advising.html#partners">More on Monastic Advising <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
