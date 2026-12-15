@@ -6,17 +6,18 @@
   var h = document.documentElement;
   // Site settings: the defaults for anyone who hasn't changed them. Changes are stored in "my edits" and exported;
   // tools/apply_edits.py rewrites this line when Anid applies them.
-  var SETTINGS = { impactPage: "off", missionVariant: "text", topBar: "white", pillarOrder: "practice-sangha-dana" };
+  var SETTINGS = { impactPage: "off", missionVariant: "text", topBar: "white", pillarOrder: "practice-sangha-dana", titleAlign: "left", titleWidth: "medium", textAlign: "left", textWidth: "wide" };
   // Each font role's default family and weight (site.css sets the same in its role tokens), and the families every page
   // already loads with their weights (the Google Fonts <link>s in each page's head). tools/apply_edits.py rewrites
   // these two lines when Anid applies font edits, so the editor's "default" always matches the page.
-  var ROLE_DEFAULTS = { heading: ["IM Fell English", 400], body: ["EB Garamond", 400], quote: ["IM Fell English", 400], number: ["EB Garamond", 400], label: ["EB Garamond", 500], button: ["EB Garamond", 700] };
+  var ROLE_DEFAULTS = { heading: ["IM Fell English", 400], body: ["EB Garamond", 400], quote: ["IM Fell English", 400], number: ["EB Garamond", 400], label: ["EB Garamond", 500], button: ["EB Garamond", 700], pillar: ["EB Garamond", 400] };
   var BASE_FONTS = { "EB Garamond": [400, 500, 600, 700, 800], "Fraunces": [400, 500], "IM Fell English": [400], "Inter": [400, 500, 600] };
   // "banner" is Home's banner title (ANI-546). It has no default of its own: until it's picked it follows "heading".
-  var ROLES = ["heading", "banner", "body", "quote", "number", "label", "button"];
+  // "pillar" is the names on Home's Three Pillars wheel (round 4), set apart from the buttons.
+  var ROLES = ["heading", "banner", "body", "quote", "number", "label", "button", "pillar"];
   // Text sizes in percent: the whole site, then each role (site.css's --size-* tokens hold the same). tools/apply_edits.py
   // rewrites this line when Anid applies size edits, so the editor's "default" always matches the page.
-  var SIZE_DEFAULTS = { site: 100, heading: 100, banner: 100, body: 100, quote: 100, number: 100, label: 100, button: 100 };
+  var SIZE_DEFAULTS = { site: 100, heading: 100, banner: 100, body: 100, quote: 100, number: 100, label: 100, button: 100, pillar: 100 };
   var EDITS_KEY = "dg-edits-v1";
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -68,7 +69,7 @@
     return values.indexOf(v) > -1 ? v : SETTINGS[name];
   }
 
-  // ?design=, ?impact=, ?mission=, ?topbar= and ?measure= pick a starting point; site.js remembers them and tidies the address bar
+  // ?design=, ?impact=, ?mission= and ?topbar= pick a starting point; site.js remembers them and tidies the address bar
   var q;
   try { q = new URLSearchParams(location.search); } catch (x) { q = { get: function () { return null; } }; }
   var d = q.get("design") || get("dg-design-pick");
@@ -81,8 +82,13 @@
   var tb = q.get("topbar");
   h.setAttribute("data-topbar", tb === "white" || tb === "clear" ? tb : setting("topBar", ["white", "clear"]));
   h.setAttribute("data-notes", get("dg-show-notes") === "off" ? "off" : "on");
-  var w = q.get("measure") || get("dg-measure");
-  h.setAttribute("data-measure", w === "comfortable" ? "comfortable" : "wide");
+  // Text layout (round 4): where section titles and running text sit, and how wide they run (site.css). These replace
+  // round 2's "Text width" viewing switch, so its stored choice goes.
+  h.setAttribute("data-title-align", setting("titleAlign", ["left", "center", "right"]));
+  h.setAttribute("data-title-width", setting("titleWidth", ["narrow", "medium", "wide", "full"]));
+  h.setAttribute("data-text-align", setting("textAlign", ["left", "column", "center"]));
+  h.setAttribute("data-text-width", setting("textWidth", ["narrow", "medium", "wide", "full"]));
+  del("dg-measure");
   h.classList.add("js");
 
   // Colors from "Edit colors live", for the version on screen
@@ -129,7 +135,7 @@
   ROLES.forEach(function (r) {
     var p = validPick(edits.fonts.roles[r]);
     if (!p) return;
-    var base = r === "body" || r === "label" || r === "button" ? "var(--font-body)" : "var(--font-display)";
+    var base = r === "body" || r === "label" || r === "button" || r === "pillar" ? "var(--font-body)" : "var(--font-display)";
     h.style.setProperty("--role-" + r, '"' + p.family + '", ' + base);
     h.style.setProperty("--weight-" + r, String(p.weight));
     addFontLink(p);

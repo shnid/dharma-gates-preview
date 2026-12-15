@@ -30,6 +30,7 @@
   --role-number: "EB Garamond", var(--font-display); --weight-number: 400;    /* impact numbers, retreat dates */
   --role-label: "EB Garamond", var(--font-body); --weight-label: 500;         /* navigation, form labels, captions, counters */
   --role-button: "EB Garamond", var(--font-body); --weight-button: 700;       /* buttons, tabs, carousel controls */
+  --role-pillar: "EB Garamond", var(--font-body); --weight-pillar: 400;       /* Three Pillars Graphic Titles: the names on Home's wheel (round 4) */
 
   /* Text sizes ("Edit fonts live", ANI-602): a multiplier for the whole site and one per role, 0.8–1.4. One a line:
      tools/apply_edits.py rewrites these lines (boot.js's SIZE_DEFAULTS holds the same, in percent). */
@@ -41,6 +42,7 @@
   --size-number: 1;
   --size-label: 1;
   --size-button: 1;
+  --size-pillar: 1;
   /* What each role's type steps are multiplied by: site × role, kept between 80% and 140%. Phones get half the change,
      between 90% and 120%, so text stays readable and headings stay on the screen at 390px. */
   --fs-heading: clamp(0.8, var(--size-site) * var(--size-heading), 1.4);
@@ -50,6 +52,7 @@
   --fs-number: clamp(0.8, var(--size-site) * var(--size-number), 1.4);
   --fs-label: clamp(0.8, var(--size-site) * var(--size-label), 1.4);
   --fs-button: clamp(0.8, var(--size-site) * var(--size-button), 1.4);
+  --fs-pillar: clamp(0.8, var(--size-site) * var(--size-pillar), 1.4);
 }
 @media (max-width: 600px) {
   :root {
@@ -60,6 +63,7 @@
     --fs-number: clamp(0.9, 1 + (var(--size-site) * var(--size-number) - 1) / 2, 1.2);
     --fs-label: clamp(0.9, 1 + (var(--size-site) * var(--size-label) - 1) / 2, 1.2);
     --fs-button: clamp(0.9, 1 + (var(--size-site) * var(--size-button) - 1) / 2, 1.2);
+    --fs-pillar: clamp(0.9, 1 + (var(--size-site) * var(--size-pillar) - 1) / 2, 1.2);
   }
 }
 
@@ -90,7 +94,7 @@
 
   --max: 1320px;                                                 /* one container for every band, the home hero included */
   --header-h: 77px;                                              /* sticky header: .nav-row 76px + 1px border (69px on phones) */
-  --measure: 68ch;  --measure-lead: 40ch;  --measure-statement: 32ch;  --measure-heading: 24ch;
+  --measure: 68ch;  --measure-lead: 40ch;  --measure-statement: 32ch;  --measure-heading: 24ch;  --measure-hero: 48ch;
 
   /* type: 17px ×1.2 at 360 → 19px ×1.25 at 1440 */
   --step--1:   clamp(0.875rem, 0.8636rem + 0.0954vw, 0.95rem);    /* 14 → 15.2   small, captions, labels */
@@ -105,8 +109,18 @@
   --lh-body: 1.6;  --lh-lead: 1.45;  --lh-heading: 1.15;  --lh-display: 1.08;
   --track-caps: 0.08em;  --track-display: -0.01em;
 }
-/* "Text width: Comfortable" in the switcher (R1): about 694px and 74 characters a line, for Lyndsey to compare */
-html[data-measure="comfortable"] { --measure: 58ch; }
+/* ---------- Text layout (round 4): four Site settings, exported in "my edits" (boot.js sets them on <html>).
+   Title width and Text width change the measure tokens above: titles Narrow 16ch, Medium 24ch (the default), Wide 32ch
+   or Full; text Narrow 48ch, Medium 58ch, Wide 68ch (the default) or Full. Title placement (Left, Centered, Right) and
+   Text placement (Left; Centered column: the block in the middle, its lines starting on the left; Centered) move the
+   section titles, page titles, the banner and the running text under them, with their leads and buttons. Cards, lists,
+   rows, forms, the FAQ's answers, the team, quotes, the footer and DG notes keep their own layout. ---------- */
+html[data-title-width="narrow"] { --measure-heading: 16ch; --measure-statement: 24ch; }
+html[data-title-width="wide"] { --measure-heading: 32ch; --measure-statement: 40ch; }
+html[data-title-width="full"] { --measure-heading: none; --measure-statement: none; }
+html[data-text-width="narrow"] { --measure: 48ch; --measure-lead: 32ch; --measure-hero: 36ch; }
+html[data-text-width="medium"] { --measure: 58ch; --measure-lead: 36ch; --measure-hero: 42ch; }
+html[data-text-width="full"] { --measure: none; --measure-lead: none; --measure-hero: none; }
 
 /* ---------- The ten color slots ----------
    1 Page background      --paper
@@ -198,8 +212,8 @@ ul, ol { padding-inline-start: 1.25em; }
 .wrap > :last-child { margin-bottom: 0; }
 /* proximity: a heading sits closer to its own text than to what's above it */
 .wrap > :is(h2, h3):not(:first-child) { margin-top: var(--stack-above); }
-.wrap > :is(.grid, .team, .logos, .partners, .rg-rows, .stats, .carousel, .split, .linklist, .pillars):not(:first-child),
-.wrap > h2 + :is(.grid, .team, .rg-rows, .stats, .carousel, .split, .logos, .partners, .pillars) { margin-top: var(--stack-content); }
+.wrap > :is(.grid, .team, .logos, .partners, .rg-rows, .stats, .carousel, .split, .linklist, .pillars, .checklist, .timeline, .episodes):not(:first-child),
+.wrap > h2 + :is(.grid, .team, .rg-rows, .stats, .carousel, .split, .logos, .partners, .pillars, .checklist, .timeline, .episodes) { margin-top: var(--stack-content); }
 .wrap > .visually-hidden:first-child + * { margin-top: 0; }
 
 /* ---------- Bands ---------- */
@@ -318,6 +332,11 @@ nav.primary a.btn { padding: 8px 18px; }
   nav.primary a.btn { padding: 8px 14px; }
   .brand img { height: 52px; }
 }
+@media (min-width: 901px) and (max-width: 980px) { /* round 4b: Resources makes six links (seven with Impact on), so the
+  links tighten a step more before the menu folds at 900px, and the logo keeps its size */
+  nav.primary a { padding: 8px 6px; font-size: calc(0.86rem * min(var(--fs-label), 1.15)); }
+  nav.primary a.btn { padding: 8px 12px; }
+}
 nav.primary a:hover, nav.primary a[aria-current="page"] { background: var(--paper-2); color: var(--ink); }
 nav.primary a.btn:hover { background: var(--accent-hover); color: var(--on-accent); }
 nav.primary li.has-menu { position: relative; }
@@ -353,14 +372,14 @@ html[data-topbar="clear"] body[data-page="index.html"] header.site .brand img { 
 .btn.ghost { background: transparent; color: var(--ink) !important; border-color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: var(--paper) !important; }
 /* On dark blocks and over photos, buttons turn light, like The Returning's cream-on-dark buttons */
-.dark .btn, .hero.bleed .btn, .btn.light { background: var(--on-dark); color: var(--ink) !important; }
-.dark .btn:hover, .hero.bleed .btn:hover, .btn.light:hover { background: color-mix(in srgb, var(--on-dark) 82%, var(--dark-bg)); }
-.dark .btn.ghost, .hero.bleed .btn.ghost { background: transparent; color: var(--on-dark) !important; border-color: var(--on-dark); }
-.dark .btn.ghost:hover, .hero.bleed .btn.ghost:hover { background: var(--on-dark); color: var(--ink) !important; }
+.dark .btn, .hero.bleed .btn, .page-head.has-photo .btn, .btn.light { background: var(--on-dark); color: var(--ink) !important; }
+.dark .btn:hover, .hero.bleed .btn:hover, .page-head.has-photo .btn:hover, .btn.light:hover { background: color-mix(in srgb, var(--on-dark) 82%, var(--dark-bg)); }
+.dark .btn.ghost, .hero.bleed .btn.ghost, .page-head.has-photo .btn.ghost { background: transparent; color: var(--on-dark) !important; border-color: var(--on-dark); }
+.dark .btn.ghost:hover, .hero.bleed .btn.ghost:hover, .page-head.has-photo .btn.ghost:hover { background: var(--on-dark); color: var(--ink) !important; }
 
 /* ---------- Focus (A1.14): never currentColor, which vanishes on filled buttons ---------- */
 :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-.dark :focus-visible, .hero.bleed :focus-visible, footer.site :focus-visible,
+.dark :focus-visible, .hero.bleed :focus-visible, .page-head.has-photo :focus-visible, footer.site :focus-visible,
 html[data-topbar="clear"] body[data-page="index.html"] header.site:not(.is-solid) :focus-visible { outline-color: var(--on-dark); }
 html[data-topbar="clear"] body[data-page="index.html"] header.site:not(.is-solid) li.has-menu ul :focus-visible,
 .dark .card :focus-visible { outline-color: var(--accent-ink); }
@@ -391,7 +410,7 @@ html[data-topbar="clear"] .hero.bleed { min-height: calc(100vh - var(--bar-h, 0p
 html[data-topbar="clear"] .hero.bleed .wrap { padding-top: calc(var(--header-h) + var(--space-2xl)); }
 .hero.bleed h1 { color: var(--on-dark); font-family: var(--role-banner); font-weight: var(--weight-banner); font-size: calc(var(--step-hero) * var(--fs-banner)); line-height: var(--lh-display); }
 .hero.bleed h1, .hero.bleed .lead { text-shadow: 0 1px 3px rgba(0,0,0,.35); }
-.hero.bleed .lead { color: var(--on-dark); max-inline-size: 48ch; }  /* wider than other leads: her blurb is long, and 40ch made nine lines */
+.hero.bleed .lead { color: var(--on-dark); max-inline-size: var(--measure-hero); }  /* wider than other leads: her blurb is long, and 40ch made nine lines */
 .scroll-cue { position: absolute; left: 50%; bottom: var(--space-s); transform: translateX(-50%); font-size: calc(var(--step--1) * var(--fs-label)); letter-spacing: var(--track-caps); color: var(--on-dark); opacity: .85;
   animation: bob 2.4s ease-in-out 2; }  /* bobs twice (4.8 s), then rests (WCAG 2.2.2) */
 .video-toggle { position: absolute; left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); bottom: var(--space-s); z-index: 2; display: none;
@@ -405,7 +424,27 @@ html[data-topbar="clear"] .hero.bleed .wrap { padding-top: calc(var(--header-h) 
 .page-head .wrap { display: grid; gap: var(--space-l); align-items: center; }
 .page-head h1 { font-size: calc(var(--step-5) * var(--fs-heading)); }
 .page-head .lead { color: var(--ink); }
-@media (min-width: 1024px) { .page-head.has-photo .wrap { grid-template-columns: 7fr 5fr; gap: var(--space-xl); } }
+/* A page head with a photo is a compact banner (round 4b, Lyndsey 12-15): the photo fills the band behind the title,
+   under a shade, with white text at its bottom left, like Home's hero but static and shorter. The photo spot stays
+   the same element, so a photo picked with Change photo shows here as before. The shade is darkest at the bottom and
+   the left, where the text sits, and never lighter than about half over the photo's top, which keeps the text at
+   WCAG AA over any of the library's photos (her own picks too). */
+.page-head.has-photo { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end;
+  min-height: clamp(300px, 44vh, 460px); padding-block: var(--space-xl); background: var(--dark-bg); color: var(--on-dark); }
+.page-head.has-photo .wrap { display: block; width: 100%; }
+.page-head.has-photo .frame { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; border-radius: 0; background: var(--dark-bg); }
+.page-head.has-photo .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.84), rgba(0,0,0,.66) 55%, rgba(0,0,0,.5)); /* for browsers without color-mix() */
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--scrim) 90%, transparent) 0%, color-mix(in srgb, var(--scrim) 72%, transparent) 55%, color-mix(in srgb, var(--scrim) 52%, transparent) 100%),
+    linear-gradient(to right, color-mix(in srgb, var(--scrim) 40%, transparent), transparent 70%); }
+@media (max-width: 700px) { /* phones: the text fills most of the band, so the shade stays strong all the way up */
+  .page-head.has-photo { min-height: 300px; padding-block: var(--space-xl) var(--space-l); }
+  .page-head.has-photo .frame::after { background:
+    linear-gradient(to top, color-mix(in srgb, var(--scrim) 90%, transparent) 0%, color-mix(in srgb, var(--scrim) 78%, transparent) 50%, color-mix(in srgb, var(--scrim) 66%, transparent) 100%); }
+}
+.page-head.has-photo :is(h1, p:not(.dg-note)) { color: var(--on-dark); text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.page-head.has-photo a:not(.btn) { color: var(--on-dark); }
 .frame { margin: 0; aspect-ratio: var(--frame, 4/3); border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
 .frame img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 30%); }
 
@@ -437,6 +476,40 @@ html[data-topbar="clear"] .hero.bleed .wrap { padding-top: calc(var(--header-h) 
 .linklist li { max-inline-size: none; padding-block: var(--space-xs); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2xs) var(--space-s); flex-wrap: wrap; }
 .linklist small { color: var(--muted); font-size: calc(var(--step--1) * var(--fs-body)); }
 .dark .linklist small { color: var(--on-dark-muted); }
+
+/* ---------- Connect: Between Bells episodes (round 4) · three across from 900px, each with a 30-second preview
+   (site.js). On the dark band the text and the controls are white, like About's Dana. ---------- */
+.episodes { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--grid-gap); }
+@media (min-width: 900px) { .episodes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.episode { display: flex; flex-direction: column; max-inline-size: none; padding-top: var(--space-s); border-top: 1px solid var(--line); }
+.dark .episode { border-top-color: color-mix(in srgb, var(--on-dark) 40%, transparent); }
+.episode h4 { margin: 0 0 var(--space-3xs); max-inline-size: none; }
+.ep-meta { margin: 0 0 var(--space-2xs); font-family: var(--role-label); font-weight: var(--weight-label); font-size: calc(var(--step--1) * var(--fs-label)); color: var(--muted); }
+.ep-guest { margin: 0 0 var(--space-s); color: var(--muted); }
+.dark :is(.ep-meta, .ep-guest) { color: var(--on-dark-muted); }
+.ep-preview { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-s); margin: 0 0 var(--space-s); }
+html:not(.js) .ep-preview { display: none; }
+.ep-play { gap: 10px; }
+.ep-play .ep-icon { display: inline-block; width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.ep-play.is-playing .ep-icon { width: 10px; height: 12px; border: 0; border-inline: 3px solid currentColor; }
+.ep-bar { flex: 1 1 6rem; min-width: 5rem; height: 4px; border-radius: 2px; background: color-mix(in srgb, currentColor 25%, transparent); overflow: hidden; }
+.ep-bar span { display: block; height: 100%; width: 0; background: currentColor; }
+.ep-time { font-family: var(--role-number); font-variant-numeric: tabular-nums; font-size: calc(var(--step--1) * var(--fs-number)); min-width: 2.5ch; }
+.ep-preview.is-off .ep-bar, .ep-preview.is-off .ep-time { display: none; }
+.ep-link { margin-top: auto; font-weight: 600; }
+.dark .ep-link { color: var(--on-dark); }
+
+/* ---------- Open Gate Fellowship (round 4): a short list with marks, and the registration timeline (a date, then the
+   step, on a line down the left) ---------- */
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-xs); }
+.checklist li { position: relative; padding-left: 1.6em; }
+.checklist li::before { content: ""; position: absolute; left: 0.15em; top: 0.55em; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--accent); }
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-m); border-left: 2px solid var(--line); }
+.timeline li { position: relative; display: grid; gap: var(--space-3xs); padding-left: var(--space-m); max-inline-size: none; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 0.45em; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.timeline b { font-family: var(--role-number); font-weight: var(--weight-number); font-size: calc(var(--step-1) * var(--fs-number)); color: var(--accent-ink); }
+@media (min-width: 900px) { .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 0; border-top: 2px solid var(--line); }
+  .timeline li { padding: var(--space-s) var(--space-s) 0 0; } .timeline li::before { left: 0; top: -7px; } }
 
 /* ---------- Home: mission (R11) ---------- */
 .mission h2 { font-size: calc(var(--step-4) * var(--fs-heading)); max-inline-size: var(--measure-statement); }
@@ -486,15 +559,17 @@ html:not(.js) .rg-loading { display: none; }
 .pillar-wheel .is-shown .pw-ink { opacity: 1; }
 .pillar-wheel .hit { fill: transparent; pointer-events: all; cursor: pointer; }
 .pillar-tabs { position: absolute; inset: 0; pointer-events: none; } /* the strokes underneath stay hoverable */
-.pillar-name { pointer-events: auto; position: absolute; transform: translate(-50%, -50%); max-width: 8.5rem; min-height: 44px; padding: var(--space-3xs) var(--space-2xs);
+/* the names have their own font role since round 4 ("Three Pillars Graphic Titles"), so their font and size change apart
+   from the buttons'; the chosen one is two steps bolder */
+.pillar-name { pointer-events: auto; position: absolute; transform: translate(-50%, -50%); max-width: calc(8.5rem * var(--fs-pillar)); min-height: 44px; padding: var(--space-3xs) var(--space-2xs);
   border: 0; border-radius: 999px; background: transparent; color: var(--muted); line-height: 1.2; text-align: center;
-  font: inherit; font-family: var(--role-button); font-size: calc(var(--step-0) * var(--fs-button)); font-weight: 400; cursor: pointer; }
+  font: inherit; font-family: var(--role-pillar); font-size: calc(var(--step-0) * var(--fs-pillar)); font-weight: var(--weight-pillar); cursor: pointer; }
 .pillar-name[data-pos="top"] { left: 48.8%; top: 27.7%; }
 .pillar-name[data-pos="right"] { left: 69%; top: 61%; }   /* the two lower names level, inside their strokes */
 .pillar-name[data-pos="left"] { left: 31.4%; top: 61%; }
 .pillar-name:hover, .pillar-name.is-hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 .pillar-name.is-shown { color: var(--accent-ink); }
-.pillar-name[aria-selected="true"] { font-weight: 600; color: var(--accent-ink); }
+.pillar-name[aria-selected="true"] { font-weight: min(900, calc(var(--weight-pillar) + 200)); color: var(--accent-ink); }
 .pillar-panels { display: grid; }
 .pillar-panel { grid-area: 1 / 1; }
 html.js .pillar-panel:not(.is-shown) { visibility: hidden; }
@@ -594,11 +669,13 @@ form.stack .btn { justify-self: start; }
 
 /* ---------- Team (A5): photo-filled cards, bios in a dialog ---------- */
 .team { display: grid; gap: var(--grid-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 1100px) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } .team.advisors { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Round 4: every group, Advisors too, uses the same grid, so every photo is the same size; a photo of any shape is
+   cropped to fill its 4:5 box (never letterboxed), and the box never grows with the photo */
+@media (min-width: 1100px) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .person { display: flex; flex-direction: column; align-items: stretch; width: 100%; padding: 0; margin: 0; text-align: left;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; font: inherit; }
-.person .ph { aspect-ratio: 4/5; background: color-mix(in srgb, var(--paper-2) 70%, var(--surface)); }
-.person .ph img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 25%); }
+.person .ph { position: relative; overflow: hidden; aspect-ratio: 4/5; background: color-mix(in srgb, var(--paper-2) 70%, var(--surface)); }
+.person .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover !important; object-position: var(--focus, 50% 25%); }
 .person .initials, .bio-photo .initials { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--role-heading); font-size: calc(var(--step-4) * var(--fs-heading)); color: var(--accent-ink); letter-spacing: 0.04em; }
 /* a photo picked in the editor (BRIEF B4) takes the initials' place */
 .person .ph img[data-picked] ~ .initials, .bio-photo img[data-picked] ~ .initials { display: none; }
@@ -632,9 +709,25 @@ dialog.bio::backdrop { background: rgba(0, 0, 0, .55); }
 .logos img { height: 52px; width: auto; max-width: 180px; object-fit: contain; object-position: 50% 50%; }
 .logo-tile { padding: var(--space-2xs) var(--space-xs); border: 1px solid var(--line); border-radius: 8px; font-size: calc(var(--step--1) * var(--fs-body)); line-height: 1.3; text-align: center; }
 
-/* ---------- Monastic Advising partners (A4) ---------- */
-.partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--grid-gap); }
+/* ---------- Partner centers (A4), on Monastic Advising and, since round 4, on Home. Three across from 900px (nine
+   centers, three rows), two from 560px. Each card has a small 3:2 photo on top, like DG's current home page: the
+   center's initials until a photo is picked; a picked photo fills the box, cropped, whatever its shape. On phones the
+   photo is a thumbnail beside the name, so nine centers don't take nine screens. ---------- */
+.partners { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); }
+@media (min-width: 560px) { .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .partners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.partners .ph { position: relative; display: block; overflow: hidden; aspect-ratio: 3/2; margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) var(--space-s);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; background: color-mix(in srgb, var(--paper-2) 70%, var(--surface)); }
+.partners .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover !important; object-position: var(--focus, 50% 50%); }
+.partners .ph .initials { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--role-heading); font-size: calc(var(--step-2) * var(--fs-heading)); color: var(--accent-ink); letter-spacing: 0.06em; }
+.partners .ph img[data-picked] ~ .initials { display: none; }
 .partners .card h3 { font-size: calc(var(--step-1) * var(--fs-heading)); margin-bottom: var(--space-3xs); }
+@media (max-width: 559px) {
+  .partners .card { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-s); align-content: start; align-items: start; }
+  .partners .card > * { grid-column: 2; }
+  .partners .card > .ph { grid-column: 1; grid-row: 1 / span 8; margin: 0; border-radius: calc(var(--radius) / 2); }
+  .partners .ph .initials { font-size: calc(var(--step-0) * var(--fs-heading)); }
+}
 .partners .place { color: var(--muted); font-size: calc(var(--step--1) * var(--fs-body)); margin: 0 0 var(--space-xs); }
 .partners .card > a { margin-top: auto; font-weight: 600; }
 
@@ -664,6 +757,22 @@ footer.site .btn:hover { background: color-mix(in srgb, var(--footer-ink) 85%, v
 footer.site a[href^="mailto:"] { white-space: nowrap; }
 footer.site .fine { border-top: 1px solid color-mix(in srgb, var(--footer-ink) 30%, transparent); margin-top: var(--space-l); padding-top: var(--space-s); }
 footer.site .fine p { margin: 0; max-inline-size: none; }
+
+/* ---------- Text layout, placement (round 4): the Site settings "Title placement" and "Text placement" (widths are
+   with the measure tokens near the top). Left is the page's own layout, so only the other choices have rules. The
+   titles: page and section titles and subheads that sit right in a band (or in one column of a two-column band), the
+   banner and the mission statement. The text: the paragraphs, leads, link rows and button rows beside them. ---------- */
+html[data-title-align="center"] :is(main > section > .wrap, main > section > .wrap > div:not([class]), main > section > .wrap > .split > div, .page-head .wrap > div, .faq-head, .mission-text) > :is(h1, h2, h3),
+html[data-title-align="center"] .heading-row > h2 { margin-inline: auto; text-align: center; }
+html[data-title-align="center"] .heading-row { flex-direction: column; align-items: center; }
+html[data-title-align="right"] :is(main > section > .wrap, main > section > .wrap > div:not([class]), main > section > .wrap > .split > div, .page-head .wrap > div, .faq-head, .mission-text) > :is(h1, h2, h3),
+html[data-title-align="right"] .heading-row > h2 { margin-inline: auto 0; text-align: right; }
+html[data-title-align="right"] .heading-row { flex-direction: column; align-items: flex-end; }
+html:is([data-text-align="column"], [data-text-align="center"]) :is(main > section > .wrap, main > section > .wrap > div:not([class]), main > section > .wrap > .split > div, .page-head .wrap > div, .mission-text) > :is(p:not(.dg-note), .cta-row) { margin-inline: auto; }
+html[data-text-align="column"] :is(main > section > .wrap, main > section > .wrap > div:not([class]), main > section > .wrap > .split > div, .page-head .wrap > div, .mission-text) > .cta-row { max-inline-size: var(--measure); }
+html[data-text-align="column"] .hero.bleed .wrap > .cta-row { max-inline-size: var(--measure-hero); }
+html[data-text-align="center"] :is(main > section > .wrap, main > section > .wrap > div:not([class]), main > section > .wrap > .split > div, .page-head .wrap > div, .mission-text) > p:not(.dg-note) { text-align: center; }
+html[data-text-align="center"] :is(main > section > .wrap, main > section > .wrap > div:not([class]), main > section > .wrap > .split > div, .page-head .wrap > div, .mission-text) > :is(.cta-row, .link-pair, .stats-links) { justify-content: center; }
 
 /* ---------- Design + navigation switcher: prototype tooling, deliberately neutral so it never reads as part of a design ---------- */
 .switcher { position: fixed; right: 16px; bottom: 16px; z-index: 60; background: #fff; color: #1d1d1d; border: 1px solid #d9d9d9; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.16); font: 500 .82rem/1.3 var(--font-ui); max-width: calc(100vw - 32px); }

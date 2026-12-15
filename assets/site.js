@@ -15,8 +15,8 @@
   function forget(key) { try { localStorage.removeItem(key); } catch (e) {} }
   function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
   function arr(x) { return Array.isArray(x) ? x : []; }
-  // ?design=, ?nav=, ?clip=, ?impact=, ?mission=, ?measure= and ?edit= pick a starting point once; drop them from the
-  // address bar so a reload keeps whatever the viewer switches to afterwards
+  // ?design=, ?nav=, ?clip=, ?impact=, ?mission=, ?topbar= and ?edit= pick a starting point once; drop them from the
+  // address bar so a reload keeps whatever the viewer switches to afterwards (?measure= went in round 4; old links still tidy)
   var URL_KEYS = ["design", "nav", "clip", "impact", "mission", "topbar", "measure", "edit"];
   if (new RegExp("[?&](" + URL_KEYS.join("|") + ")=").test(location.search) && history.replaceState) {
     var keep = new URLSearchParams(location.search);
@@ -34,11 +34,13 @@
 
   /* ---------- Navigation variants (the thing to show Lyndsey + Aaron) ----------
      [href, label, submenu, flag]. A flag of "impact" shows the item only while "Impact page in menu" is on. */
-  var NAV_A = [ // Minimalist: four items + Donate
+  var NAV_A = [ // Minimalist: six items + Donate (the fellowship since round 4, Resources since round 4b)
     ["about.html", "About"],
     ["retreats.html", "Retreats & Events"],
+    ["open-gate-fellowship.html", "Open Gate Fellowship"], // round 4: DG's collegiate fellowship, right after Retreats
     ["monastic-advising.html", "Monastic Advising"],
     ["impact.html", "Impact", null, "impact"],
+    ["resources.html", "Resources"], // round 4b: the podcast, YouTube and Substack, split from Connect, right before it
     ["connect.html", "Connect"]
   ];
   var NAV_B = [ // Maximalist: same spine, three dropdowns
@@ -53,11 +55,14 @@
       ["retreats.html#upcoming", "Upcoming Retreats"],
       ["retreats.html#join-our-retreat-team", "Join Our Retreat Team"]
     ]],
+    ["open-gate-fellowship.html", "Open Gate Fellowship"],
     ["monastic-advising.html", "Monastic Advising"],
-    ["more.html", "Resources", [
+    ["resources.html", "Resources", [ // round 4b: the Resources page (it used to open Everything Else)
+      ["resources.html#podcast", "Podcast"],
+      ["resources.html#channels", "YouTube & Substack"],
       ["index.html#faq", "FAQ"],
-      ["connect.html#podcast", "Podcast"],
-      ["more.html#blog", "Blog"]
+      ["more.html#blog", "Blog"],
+      ["more.html", "Everything Else"]
     ]],
     ["connect.html", "Connect"]
   ];
@@ -87,10 +92,20 @@
   var CLIPS = [["trail", "Trail"], ["shrine", "Shrine"], ["bowing", "Bowing"], ["still", "Still"]];
   var PAGE_NAMES = {
     "index.html": "Home", "retreats.html": "Retreats & Events", "monastic-advising.html": "Monastic Advising",
-    "about.html": "About", "impact.html": "Impact", "donate.html": "Donate", "connect.html": "Connect", "more.html": "Everything Else"
+    "about.html": "About", "impact.html": "Impact", "donate.html": "Donate", "connect.html": "Connect", "more.html": "Everything Else",
+    "open-gate-fellowship.html": "Open Gate Fellowship", "resources.html": "Resources"
   };
-  var SETTINGS = boot.settings || { impactPage: "off", missionVariant: "text", topBar: "white", pillarOrder: "practice-sangha-dana" }; // defaults live in boot.js
-  var ROLES = boot.roles || ["heading", "banner", "body", "quote", "number", "label", "button"];
+  var SETTINGS = boot.settings || { impactPage: "off", missionVariant: "text", topBar: "white", pillarOrder: "practice-sangha-dana",
+    titleAlign: "left", titleWidth: "medium", textAlign: "left", textWidth: "wide" }; // defaults live in boot.js
+  // Text layout (round 4): each setting's choices, in the order the switcher shows them (site.css says what each does)
+  var LAYOUT = {
+    titleAlign: [["left", "Left"], ["center", "Centered"], ["right", "Right"]],
+    titleWidth: [["narrow", "Narrow", "Short lines: titles break sooner"], ["medium", "Medium", "The default"], ["wide", "Wide", "Longer lines: most titles fit on one"], ["full", "Full", "As wide as the section"]],
+    textAlign: [["left", "Left"], ["column", "Centered column", "The text block in the middle of the page, its lines starting on the left"], ["center", "Centered", "Every line centered"]],
+    textWidth: [["narrow", "Narrow", "About 60 characters a line"], ["medium", "Medium", "About 74 characters a line"], ["wide", "Wide", "About 87 characters a line (the default)"], ["full", "Full", "As wide as the section"]]
+  };
+  var LAYOUT_ATTR = { titleAlign: "title-align", titleWidth: "title-width", textAlign: "text-align", textWidth: "text-width" };
+  var ROLES = boot.roles || ["heading", "banner", "body", "quote", "number", "label", "button", "pillar"];
   var SIZE_KEYS = ["site"].concat(ROLES); // text sizes: the whole site, then one per font role (ANI-602)
   var SIZE_DEFAULTS = boot.sizeDefaults || {};
   var ART_SLOTS = ["site.logo", "home.pillars.art"]; // upload slots for the logo and the pillar wheel (applyArt below)
@@ -283,10 +298,13 @@
       row("Design", buttons(DESIGNS, "data-design")) +
       row("Nav", '<button type="button" data-v="a">A · Minimal</button><button type="button" data-v="b">B · Fuller</button>') +
       (hasHeroVideo ? row("Video", buttons(CLIPS, "data-clip")) : "") +
-      row("Show DG notes", buttons([["on", "On"], ["off", "Off"]], "data-notes")) +
-      row("Text width", buttons([["wide", "Wide", "68ch, about 87 characters a line"], ["comfortable", "Comfortable", "58ch, about 74 characters a line"]], "data-measure"))) +
+      row("Show DG notes", buttons([["on", "On"], ["off", "Off"]], "data-notes"))) +
     group("site", "Site settings",
       row("Top bar", buttons([["white", "White"], ["clear", "See-through", "The pre-round-3 look: over the photo on Home, tinted elsewhere"]], "data-topbar")) +
+      row("Title placement", buttons(LAYOUT.titleAlign, "data-title-align")) +
+      row("Title width", buttons(LAYOUT.titleWidth, "data-title-width")) +
+      row("Text placement", buttons(LAYOUT.textAlign, "data-text-align")) +
+      row("Text width", buttons(LAYOUT.textWidth, "data-text-width")) +
       (hasMission ? row("Mission", buttons([["text", "Text"], ["photo", "Photo"]], "data-mission")) : "") +
       (hasPillars ? row("Pillar wheel", '<select data-pillar-order aria-label="Pillar wheel, clockwise from the top">' + PILLAR_ORDERS.map(function (v) {
         return '<option value="' + v + '">' + v.split("-").map(pillarName).join(", ") + "</option>";
@@ -317,11 +335,11 @@
     '<a class="btn" href="donate.html">Donate</a></div>' +
     "</div>" +
     '<div class="footer-cols">' +
-    '<div><h2>Explore</h2><ul><li><a href="about.html">About</a></li><li><a href="retreats.html">Retreats &amp; Events</a></li><li><a href="monastic-advising.html">Monastic Advising</a></li>' +
-    '<li data-impact-only><a href="impact.html">Impact</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="more.html">Everything Else</a></li></ul></div>' +
-    '<div><h2>Connect</h2><ul><li><a href="https://substack.com/@dharmagates" rel="noopener">Substack</a></li><li><a href="connect.html#podcast">Podcast</a></li>' +
+    '<div><h2>Explore</h2><ul><li><a href="about.html">About</a></li><li><a href="retreats.html">Retreats &amp; Events</a></li><li><a href="open-gate-fellowship.html">Open Gate Fellowship</a></li><li><a href="monastic-advising.html">Monastic Advising</a></li>' +
+    '<li data-impact-only><a href="impact.html">Impact</a></li><li><a href="resources.html">Resources</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="more.html">Everything Else</a></li></ul></div>' +
+    '<div><h2>Connect</h2><ul><li><a href="https://substack.com/@dharmagates" rel="noopener">Substack</a></li><li><a href="resources.html#podcast">Podcast</a></li>' +
     '<li><a href="https://www.instagram.com/dharma.gates/" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/Dharma-Gates-113102010040319/" rel="noopener">Facebook</a></li>' +
-    '<li><a href="https://www.youtube.com/channel/UC3pp_BDfrUPFB3jfsSUmE_A" rel="noopener">YouTube</a></li></ul></div>' +
+    '<li><a href="https://www.youtube.com/@dharma_gates" rel="noopener">YouTube</a></li></ul></div>' +
     '<div><h2>Contact</h2><ul><li>Programs: <a href="mailto:offerings@dharma-gates.org">offerings@dharma-gates.org</a></li><li>Everything else: <a href="mailto:team@dharma-gates.org">team@dharma-gates.org</a></li><li>242 Main Street #363<br>Beacon, NY 12508</li></ul></div>' +
     "</div>" +
     '<div class="fine"><p>Dharma Gates, Inc. · EIN 84-4831330 · A registered 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law. · <a href="about.html#ethics-inclusion">Ethics &amp; Safety</a> · <a href="about.html#ethics-inclusion">Inclusion</a></p></div>' +
@@ -489,8 +507,12 @@
   toggle("topbar", ["white", "clear"], SETTINGS.topBar, "topbar", siteSetting("topBar", ["white", "clear"]));
   // Show DG notes (R6): a viewing preference, on by default
   toggle("notes", ["on", "off"], "on", null, pref("dg-show-notes", "on"));
-  // Text width (R1): Wide is 68ch, Comfortable 58ch. A viewing preference, so it's never exported.
-  toggle("measure", ["wide", "comfortable"], "wide", "measure", pref("dg-measure", "wide"));
+  // Text layout (round 4): where section titles and running text sit and how wide they run, site-wide. Site settings,
+  // so they're exported in "my edits" (round 2's "Text width" viewing switch is gone)
+  Object.keys(LAYOUT).forEach(function (name) {
+    var values = LAYOUT[name].map(function (o) { return o[0]; });
+    toggle(LAYOUT_ATTR[name], values, SETTINGS[name], null, siteSetting(name, values));
+  });
   // Mission (R11): the text-only statement by default, the photo version one switch away
   if (hasMission) toggle("mission", ["text", "photo"], SETTINGS.missionVariant, "mission", siteSetting("missionVariant", ["text", "photo"]), function (v) {
     document.getElementById("mission").setAttribute("data-variant", v);
@@ -543,7 +565,7 @@
   /* ---------- Fonts from "Edit fonts live": boot.js sets the role variables before the first paint; one-offs are
      set here, on the element itself ---------- */
   function fontStack(family, role) {
-    return '"' + family + '", ' + (role === "body" || role === "label" || role === "button" ? "var(--font-body)" : "var(--font-display)");
+    return '"' + family + '", ' + (role === "body" || role === "label" || role === "button" || role === "pillar" ? "var(--font-body)" : "var(--font-display)");
   }
   function applyFonts() {
     var f = readEdits().fonts;
@@ -795,7 +817,10 @@
       sources: [].slice.call(slot.querySelectorAll("source"))
     } : { style: slot.getAttribute("style") };
   });
-  var PORTRAIT_SIZES = "(min-width: 1024px) 370px, 45vw"; // team cards: 266–369px wide on desktop, 160px on phones
+  var PORTRAIT_SIZES = "(min-width: 1024px) 370px, 45vw"; // team cards: 369px wide on desktop (every group, round 4), 160px on phones
+  var PARTNER_SIZES = "(min-width: 900px) 380px, (min-width: 560px) 45vw, 112px"; // partner cards (round 4): three across, then two, then a thumbnail on phones
+  // the spots that start empty (the card shows initials) and get an <img> when a photo is picked, and its sizes
+  var MADE_IMG = { portrait: PORTRAIT_SIZES, partner: PARTNER_SIZES };
   function abs(src) { return new URL(src, document.baseURI).href; }
   function sizesOf(photo) {
     return Object.keys(obj(photo.src)).map(function (k) { return photo.src[k]; })
@@ -838,11 +863,11 @@
       return;
     }
     var img = slot.querySelector("img");
-    if (!img && kind === "portrait") {
+    if (!img && MADE_IMG[kind]) {
       img = document.createElement("img");
       img.setAttribute("data-picked", "");
-      img.alt = ""; // the card's button already says the name
-      img.setAttribute("sizes", PORTRAIT_SIZES);
+      img.alt = ""; // a team card's button already says the name; a partner photo gets the photo's own description below
+      img.setAttribute("sizes", MADE_IMG[kind]);
       slot.insertBefore(img, slot.firstChild);
       slot.classList.add("has-photo");
     }
@@ -1286,6 +1311,14 @@
       return t.replace(/[\s,;:.–—-]+$/, "") + "…";
     };
     var utcDate = function (secs) { return new Date(Number(secs) * 1000); };
+    // Retreats & Events lists daylong events and multi-day retreats apart (round 4): a program whose start and end
+    // fall on the same day (Retreat Guru's dates are UTC) is a daylong event
+    var dayOf = function (secs) { return utcDate(secs).toISOString().slice(0, 10); };
+    var isDaylong = function (p) { return dayOf(p.start) === dayOf(p.end != null && p.end !== "" && !isNaN(Number(p.end)) ? p.end : p.start); };
+    var KINDS = {
+      "daylong": { keep: isDaylong, empty: "No daylong events are scheduled right now. New dates go out in the monthly newsletter." },
+      "multi-day": { keep: function (p) { return !isDaylong(p); }, empty: "No multi-day retreats are scheduled right now. New dates go out in the monthly newsletter." }
+    };
     var fmt = function (d, opts) { opts.timeZone = "UTC"; return d.toLocaleDateString("en-US", opts); };
     var shape = function (data) {
       var now = Date.now();
@@ -1343,8 +1376,18 @@
       p.appendChild(a);
       list.replaceWith(p);
     };
+    // If the feed fails, one fallback line per band: a second list in the same band goes, with its heading
     var failed = function () {
+      var done = [];
       rgLists.forEach(function (list) {
+        var band = list.closest("section") || list.parentNode;
+        if (done.indexOf(band) > -1) {
+          var h = list.previousElementSibling;
+          if (h && /^H[2-4]$/.test(h.tagName)) h.remove();
+          list.remove();
+          return;
+        }
+        done.push(band);
         replaceWith(list, "rg-fallback", "Upcoming retreats are listed on Retreat Guru.", "See All Retreats on Retreat Guru →", RG_PROGRAMS);
       });
     };
@@ -1359,9 +1402,11 @@
         var programs = shape(data);
         rgLists.forEach(function (list) {
           var limit = parseInt(list.getAttribute("data-rg-limit"), 10);
-          var shown = limit > 0 ? programs.slice(0, limit) : programs;
+          var kind = KINDS[list.getAttribute("data-rg-kind")];
+          var mine = kind ? programs.filter(kind.keep) : programs;
+          var shown = limit > 0 ? mine.slice(0, limit) : mine;
           if (!shown.length) {
-            replaceWith(list, "rg-empty", "No retreats are scheduled right now. New dates go out in the monthly newsletter.", "Join the Newsletter →", "#footer-signup");
+            replaceWith(list, "rg-empty", kind ? kind.empty : "No retreats are scheduled right now. New dates go out in the monthly newsletter.", "Join the Newsletter →", "#footer-signup");
             return;
           }
           list.textContent = "";
@@ -1371,6 +1416,76 @@
       })
       .catch(function () { clearTimeout(watchdog); failed(); });
   }
+
+  /* ---------- Podcast previews (round 4): a 30-second clip of each episode, from the episode's own audio in DG's
+     podcast feed (data-preview: the feed's address, never the short-lived address it redirects to). The clip runs from
+     data-preview-start (seconds) for data-preview-length seconds. Nothing loads until play is pressed; one plays at a
+     time; it stops at the clip's end and starts from the top next time. If the audio can't play, the button says so
+     and the episode's own link still works. ---------- */
+  var previews = [];
+  var clock = function (secs) { secs = Math.max(0, Math.ceil(secs)); return Math.floor(secs / 60) + ":" + ("0" + secs % 60).slice(-2); };
+  document.querySelectorAll(".ep-preview[data-preview]").forEach(function (box) {
+    var src = box.getAttribute("data-preview") || "";
+    if (!/^https:\/\//.test(src)) return;
+    var start = Math.max(0, parseFloat(box.getAttribute("data-preview-start")) || 0);
+    var len = Math.min(60, Math.max(5, parseFloat(box.getAttribute("data-preview-length")) || 30));
+    var end = start + len;
+    var ep = box.closest(".episode"), h = ep && ep.querySelector("h4");
+    var mk = function (tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; };
+    var btn = mk("button", "btn small ghost ep-play"), icon = mk("span", "ep-icon"), label = mk("span"), name = mk("span", "visually-hidden");
+    btn.type = "button";
+    icon.setAttribute("aria-hidden", "true");
+    btn.appendChild(icon); btn.appendChild(label); btn.appendChild(name);
+    var bar = mk("span", "ep-bar"), fill = mk("span"), left = mk("span", "ep-time");
+    bar.setAttribute("aria-hidden", "true"); left.setAttribute("aria-hidden", "true");
+    bar.appendChild(fill);
+    box.appendChild(btn); box.appendChild(bar); box.appendChild(left);
+    var audio = null, state = "";
+    var show = function (st) {
+      state = st;
+      var going = st === "playing" || st === "loading";
+      btn.classList.toggle("is-playing", going);
+      label.textContent = { off: "Play a 30-Second Preview", loading: "Loading…", playing: "Pause Preview", paused: "Resume Preview", error: "Preview Unavailable" }[st];
+      name.textContent = h ? ": " + textOf(h) : "";
+      btn.disabled = st === "error";
+      box.classList.toggle("is-off", st === "off" || st === "error");
+    };
+    var tick = function () {
+      var t = audio ? Math.min(len, Math.max(0, audio.currentTime - start)) : 0;
+      fill.style.width = (t / len * 100).toFixed(1) + "%";
+      left.textContent = clock(len - t);
+    };
+    var stop = function () {
+      if (!audio) return;
+      audio.pause();
+      try { audio.currentTime = start; } catch (e) {}
+      tick();
+      show("off");
+    };
+    var me = { pause: function () { if (audio && !audio.paused) { audio.pause(); show("paused"); } }, stop: stop };
+    previews.push(me);
+    btn.addEventListener("click", function () {
+      if (!audio) {
+        audio = new Audio();
+        audio.preload = "none";
+        audio.src = src + "#t=" + start + "," + end;
+        audio.addEventListener("timeupdate", function () { tick(); if (audio.currentTime >= end - 0.05) stop(); });
+        audio.addEventListener("playing", function () { show("playing"); });
+        audio.addEventListener("waiting", function () { if (!audio.paused) show("loading"); });
+        audio.addEventListener("ended", stop);
+        audio.addEventListener("error", function () { show("error"); });
+      }
+      if (!audio.paused) { me.pause(); return; }
+      previews.forEach(function (o) { if (o !== me) o.pause(); });
+      if (audio.currentTime < start || audio.currentTime >= end - 0.05) { try { audio.currentTime = start; } catch (e) {} }
+      show("loading");
+      tick();
+      var pr = audio.play();
+      if (pr && pr.catch) pr.catch(function (e) { if (!(e && e.name === "AbortError") && state !== "paused") show("error"); });
+    });
+    show("off");
+    tick();
+  });
 
   /* ---------- Team bios (R16): one native <dialog>; each card opens its bio, #team-<slug> links open it on load.
      Each bio lives in the page as <div id="bio-<slug>" hidden>; the dialog borrows it while open and puts it back on
