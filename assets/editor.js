@@ -1187,6 +1187,7 @@
   var ROLE_INFO = { // name, what it covers, then the default family and weight from boot.js
     heading: ["Headings", "Heading (section title)"],
     banner: ["Homepage banner font", "Homepage banner (the big title on Home)"],
+    pagebanner: ["Page banner titles", "Page banner title (white title over inner-page photo banners)"],
     body: ["Body text", "Body text"],
     quote: ["Quotes", "Quote (testimonial)"],
     number: ["Numbers & dates", "Number (impact numbers and dates)"],
@@ -1195,9 +1196,9 @@
     pillar: ["Three Pillars Graphic Titles", "Three Pillars Graphic Titles (the names on Home's wheel)"]
   };
   Object.keys(ROLE_INFO).forEach(function (r) {
-    // the banner has no default of its own: it follows the headings until it's picked (ANI-546)
+    // banner follows headings until picked (ANI-546); pagebanner falls back to banner/heading if older boot.js
     var d = arr(obj(S.boot.roleDefaults)[r]);
-    if (!d.length && r === "banner") d = arr(obj(S.boot.roleDefaults).heading);
+    if (!d.length && (r === "banner" || r === "pagebanner")) d = arr(obj(S.boot.roleDefaults).banner).length ? arr(obj(S.boot.roleDefaults).banner) : arr(obj(S.boot.roleDefaults).heading);
     ROLE_INFO[r].push(d[0] || "Inter", d[1] || 400);
   });
   var PAIRS = [ // a short static list (B3), serif headings with a sans for text
@@ -1524,6 +1525,7 @@
     if (n.closest(".btn, .carousel .ctrls button")) return "button";
     if (n.closest("nav.primary a, label, .field-label, .rg-month, .carousel figcaption, [data-counter]")) return "label";
     if (n.closest(".hero.bleed h1")) return "banner";
+    if (n.closest(".page-head.has-photo h1")) return "pagebanner";
     if (n.closest("h1, h2, h3, h4, .person .name, .initials")) return "heading";
     return "body";
   }
@@ -1596,9 +1598,14 @@
   // Resolves to { data, missing }. With uploads, each picture a spot or art slot uses goes in as base64.
   function exportObject(withUploads) {
     var e = S.readEdits();
-    if (e.author === undefined) {
+    var authorField = sw.querySelector("[data-author]");
+    if (authorField && authorField.value.trim()) {
+      e.author = authorField.value.trim().slice(0, 80);
+      S.writeEdits(e);
+    } else if (!e.author) {
       var a = window.prompt("Your name, so Anid knows whose edits these are (optional):", "");
       e.author = (a || "").trim().slice(0, 80);
+      if (authorField) authorField.value = e.author;
       S.writeEdits(e);
     }
     var out = { schema: SCHEMA, updated: e.updated || nowISO(), author: e.author, exportedFrom: location.pathname, design: S.design() };
@@ -1629,9 +1636,13 @@
     a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
   }
+  function authorSlug(name) {
+    return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24);
+  }
   function saveFile(isBackup) {
     return exportObject(true).then(function (x) {
-      var name = "dg-edits-" + today() + (isBackup ? "-backup" : "") + ".json";
+      var slug = authorSlug(x.data.author);
+      var name = "dg-edits-" + today() + (slug ? "-" + slug : "") + (isBackup ? "-backup" : "") + ".json";
       var text = JSON.stringify(x.data, null, 2) + "\n";
       download(name, text);
       if (!isBackup) S.markExported();
@@ -1831,9 +1842,10 @@
      skipped and listed; nothing is ever rendered as markup. ---------- */
   var HEX = /^#[0-9a-f]{6}$/i, KEY = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/, ID = /^[a-z0-9][a-z0-9-]{0,80}$/i;
   var SETTING_VALUES = { impactPage: ["off", "on"], missionVariant: ["text", "photo"], topBar: ["white", "clear"], pillarOrder: S.pillarOrders || ["practice-sangha-dana"],
-    // text layout (round 4, site.js LAYOUT)
+    // text layout (round 4, site.js LAYOUT) & text effects (round 6, site.js EFFECTS)
     titleAlign: ["left", "center", "right"], titleWidth: ["narrow", "medium", "wide", "full"],
-    textAlign: ["left", "column", "center"], textWidth: ["narrow", "medium", "wide", "full"] };
+    textAlign: ["left", "column", "center"], textWidth: ["narrow", "medium", "wide", "full"],
+    textShadow: ["on", "off"], headingTracking: ["tight", "normal"], labelCaps: ["on", "off"], headingBalance: ["on", "off"] };
   function validate(data, ctx) {
     var skipped = [], out = { schema: SCHEMA, colors: {}, fonts: { roles: {}, oneOffs: {}, sizes: {} }, photos: {}, text: {}, testimonials: {}, settings: {}, art: {} };
     var ups = {};
