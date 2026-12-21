@@ -30,7 +30,7 @@
      DG's placeholder logo, the mark and the "dharma gates" wordmark: an SVG trace, with the PNG it was traced from as
      the fallback. The header shows it on every page; its alt text is the link's name. To swap in DG's final logo,
      point these two at the new files. */
-  var LOGO = { svg: "assets/img/brand/logo-placeholder.svg", png: "assets/img/brand/logo-placeholder.png", w: 1037, h: 444 };
+  var LOGO = { svg: "", png: "assets/img/brand/logo-placeholder.png", w: 1061, h: 393 };
 
   /* ---------- Navigation variants (the thing to show Lyndsey + Aaron) ----------
      [href, label, submenu, flag]. A flag of "impact" shows the item only while "Impact page in menu" is on. */
@@ -57,11 +57,10 @@
     ]],
     ["open-gate-fellowship.html", "Open Gate Fellowship"],
     ["monastic-advising.html", "Monastic Advising"],
-    ["resources.html", "Resources", [ // round 4b: the Resources page (it used to open Everything Else)
+    ["resources.html", "Resources", [ // round 4b: the Resources page; round 5: Blog removed (Substack is the blog)
       ["resources.html#podcast", "Podcast"],
       ["resources.html#channels", "YouTube & Substack"],
       ["index.html#faq", "FAQ"],
-      ["more.html#blog", "Blog"],
       ["more.html", "Everything Else"]
     ]],
     ["connect.html", "Connect"]
@@ -83,6 +82,7 @@
     ["--accent-ink", "Section labels"],
     ["--muted", "Secondary text"],
     ["--accent", "Buttons"],
+    ["--accent-hover", "Button & link hover"],
     ["--sage", "Links and tags"],
     ["--sage-soft", "Links and tags: light shade"],
     ["--line", "Lines"],
@@ -196,7 +196,7 @@
         if (c.nodeType === 3) out += typed ? c.nodeValue : c.nodeValue.replace(/[ \t\n\r\f]+/g, " ");
         else if (c.nodeType === 1) {
           if (c.tagName === "BR") out += "\n";
-          else if (!c.classList.contains("dg-note")) {
+          else if (!c.classList.contains("dg-note") && !c.classList.contains("dg-ext-hint")) {
             if (typed && c.tagName === "DIV" && out && out.slice(-1) !== "\n") out += "\n"; // a typed line some browsers wrap in a <div>
             walk(c);
           }
@@ -207,6 +207,7 @@
   }
   function setText(el, value) {
     var notes = [].filter.call(el.children, function (c) { return c.classList.contains("dg-note"); });
+    var extHints = [].filter.call(el.children, function (c) { return c.classList.contains("dg-ext-hint"); });
     var first = [].filter.call(el.childNodes, function (c) { return c.nodeType === 1 || /\S/.test(c.nodeValue || ""); })[0];
     var notesFirst = notes.length && first === notes[0];
     while (el.firstChild) el.removeChild(el.firstChild);
@@ -218,6 +219,7 @@
     if (notesFirst) notes.forEach(function (n) { el.appendChild(n); el.appendChild(document.createTextNode(" ")); });
     el.appendChild(frag);
     if (!notesFirst) notes.forEach(function (n) { el.appendChild(document.createTextNode(" ")); el.appendChild(n); });
+    extHints.forEach(function (h) { el.appendChild(h); });
   }
   // "was": a short fingerprint of the page's own text, saved with each edit, so apply_edits.py can tell when the
   // default changed after the edit (FNV-1a, 32 bits, over UTF-16 code units)
@@ -327,7 +329,7 @@
     '<footer class="site"><div class="wrap">' +
     '<div class="footer-top">' +
     '<div id="footer-signup"><h2>Stay in Touch</h2><p>Dharma Gates · Opening pathways into deep meditation practice for young adults (18–35).</p>' +
-    "<p>The newsletter goes out monthly.</p>" +
+    "<p>The newsletter goes out twice a month.</p>" +
     '<form class="signup" data-stub="newsletter"><label for="footer-email">Email</label><div class="row"><input id="footer-email" name="email" type="email" autocomplete="email" required>' +
     '<button class="btn" type="submit">Subscribe</button></div><div class="form-status" role="status"></div></form>' +
     '<p class="dg-note">This is the site\'s only signup form. In WordPress it posts to Mailchimp. DG to add one line on how it uses subscriber emails, and a privacy-policy link if it has one.</p></div>' +
@@ -337,9 +339,9 @@
     '<div class="footer-cols">' +
     '<div><h2>Explore</h2><ul><li><a href="about.html">About</a></li><li><a href="retreats.html">Retreats &amp; Events</a></li><li><a href="open-gate-fellowship.html">Open Gate Fellowship</a></li><li><a href="monastic-advising.html">Monastic Advising</a></li>' +
     '<li data-impact-only><a href="impact.html">Impact</a></li><li><a href="resources.html">Resources</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="more.html">Everything Else</a></li></ul></div>' +
-    '<div><h2>Connect</h2><ul><li><a href="https://substack.com/@dharmagates" rel="noopener">Substack</a></li><li><a href="resources.html#podcast">Podcast</a></li>' +
-    '<li><a href="https://www.instagram.com/dharma.gates/" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/Dharma-Gates-113102010040319/" rel="noopener">Facebook</a></li>' +
-    '<li><a href="https://www.youtube.com/@dharma_gates" rel="noopener">YouTube</a></li></ul></div>' +
+    '<div><h2>Connect</h2><ul><li><a href="https://substack.com/@dharmagates" target="_blank" rel="noopener noreferrer">Substack</a></li><li><a href="resources.html#podcast">Podcast</a></li>' +
+    '<li><a href="https://www.instagram.com/dharma.gates/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/Dharma-Gates-113102010040319/" target="_blank" rel="noopener noreferrer">Facebook</a></li>' +
+    '<li><a href="https://www.youtube.com/@dharma_gates" target="_blank" rel="noopener noreferrer">YouTube</a></li></ul></div>' +
     '<div><h2>Contact</h2><ul><li>Programs: <a href="mailto:offerings@dharma-gates.org">offerings@dharma-gates.org</a></li><li>Everything else: <a href="mailto:team@dharma-gates.org">team@dharma-gates.org</a></li><li>242 Main Street #363<br>Beacon, NY 12508</li></ul></div>' +
     "</div>" +
     '<div class="fine"><p>Dharma Gates, Inc. · EIN 84-4831330 · A registered 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law. · <a href="about.html#ethics-inclusion">Ethics &amp; Safety</a> · <a href="about.html#ethics-inclusion">Inclusion</a></p></div>' +
@@ -348,6 +350,26 @@
 
   document.body.insertAdjacentHTML("afterbegin", header);
   document.body.insertAdjacentHTML("beforeend", footer);
+
+  /* ---------- External links open in a new tab (round 5) with an accessible screen-reader hint ---------- */
+  function markExternalLinks(scope) {
+    (scope || document).querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach(function (a) {
+      var u;
+      try { u = new URL(a.href, location.href); } catch (e) { return; }
+      if (location.hostname && u.hostname === location.hostname) return;
+      a.target = "_blank";
+      var rels = (a.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+      ["noopener", "noreferrer"].forEach(function (r) { if (rels.indexOf(r) < 0) rels.push(r); });
+      a.setAttribute("rel", rels.join(" "));
+      if (!a.querySelector(".dg-ext-hint") && !/opens in a new tab/i.test(a.textContent || "")) {
+        var sr = document.createElement("span");
+        sr.className = "visually-hidden dg-ext-hint";
+        sr.textContent = " (opens in a new tab)";
+        a.appendChild(sr);
+      }
+    });
+  }
+  markExternalLinks(document);
 
   /* ---------- Sizes other rules depend on: the preview bar (the home hero fills the screen below it) and the
      switcher (the footer keeps its last lines clear of it, in the footer's own color) ---------- */
@@ -819,8 +841,9 @@
   });
   var PORTRAIT_SIZES = "(min-width: 1024px) 370px, 45vw"; // team cards: 369px wide on desktop (every group, round 4), 160px on phones
   var PARTNER_SIZES = "(min-width: 900px) 380px, (min-width: 560px) 45vw, 112px"; // partner cards (round 4): three across, then two, then a thumbnail on phones
-  // the spots that start empty (the card shows initials) and get an <img> when a photo is picked, and its sizes
-  var MADE_IMG = { portrait: PORTRAIT_SIZES, partner: PARTNER_SIZES };
+  var LOGO_SIZES = "(min-width: 1100px) 180px, 40vw"; // Supported By funder logos (round 5): uniform height, 6 across on desktop
+  // the spots that start empty (initials or funder name) and get an <img> when a picture is picked, and its sizes
+  var MADE_IMG = { portrait: PORTRAIT_SIZES, partner: PARTNER_SIZES, logo: LOGO_SIZES };
   function abs(src) { return new URL(src, document.baseURI).href; }
   function sizesOf(photo) {
     return Object.keys(obj(photo.src)).map(function (k) { return photo.src[k]; })
@@ -876,11 +899,11 @@
     var best = pickW(1600);
     img.setAttribute("src", best.src);
     img.setAttribute("srcset", sizes.map(function (s) { return s.src + " " + s.w + "w"; }).join(", "));
-    if (kind !== "portrait") img.setAttribute("alt", photo.alt || "");
+    if (kind !== "portrait" && kind !== "logo") img.setAttribute("alt", photo.alt || "");
     img.setAttribute("width", best.w);
     img.setAttribute("height", Math.round(best.w * photo.h / photo.w));
     img.style.setProperty("--focus", pos);
-    img.style.objectFit = contain ? "contain" : "";
+    img.style.objectFit = (contain || kind === "logo") ? "contain" : "";
   }
   var missingPhotos = [];
   // A pick names a library photo ({ photo: id }) or one of her uploads ({ upload: id }). Without the library file
@@ -1316,8 +1339,8 @@
     var dayOf = function (secs) { return utcDate(secs).toISOString().slice(0, 10); };
     var isDaylong = function (p) { return dayOf(p.start) === dayOf(p.end != null && p.end !== "" && !isNaN(Number(p.end)) ? p.end : p.start); };
     var KINDS = {
-      "daylong": { keep: isDaylong, empty: "No daylong events are scheduled right now. New dates go out in the monthly newsletter." },
-      "multi-day": { keep: function (p) { return !isDaylong(p); }, empty: "No multi-day retreats are scheduled right now. New dates go out in the monthly newsletter." }
+      "daylong": { keep: isDaylong, empty: "No daylong events are scheduled right now. New dates go out in the newsletter." },
+      "multi-day": { keep: function (p) { return !isDaylong(p); }, empty: "No multi-day retreats are scheduled right now. New dates go out in the newsletter." }
     };
     var fmt = function (d, opts) { opts.timeZone = "UTC"; return d.toLocaleDateString("en-US", opts); };
     var shape = function (data) {
@@ -1363,8 +1386,9 @@
       var href = /^https:\/\//.test(p.source_url || "") ? p.source_url : RG_SITE + "/program/" + encodeURIComponent(p.slug || "") + "/";
       var a = el("a", "btn", "Register");
       a.href = href;
-      a.rel = "noopener";
-      a.appendChild(el("span", "visually-hidden", " for " + title));
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.appendChild(el("span", "visually-hidden", " for " + title + " (opens in a new tab)"));
       li.appendChild(when); li.appendChild(body); li.appendChild(a);
       return li;
     };
@@ -1372,7 +1396,11 @@
       var p = el("p", cls, text + " ");
       var a = el("a", null, linkText);
       a.href = href;
-      if (/^https:/.test(href)) a.rel = "noopener";
+      if (/^https?:/.test(href)) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.appendChild(el("span", "visually-hidden dg-ext-hint", " (opens in a new tab)"));
+      }
       p.appendChild(a);
       list.replaceWith(p);
     };
@@ -1406,7 +1434,7 @@
           var mine = kind ? programs.filter(kind.keep) : programs;
           var shown = limit > 0 ? mine.slice(0, limit) : mine;
           if (!shown.length) {
-            replaceWith(list, "rg-empty", kind ? kind.empty : "No retreats are scheduled right now. New dates go out in the monthly newsletter.", "Join the Newsletter →", "#footer-signup");
+            replaceWith(list, "rg-empty", kind ? kind.empty : "No retreats are scheduled right now. New dates go out in the newsletter.", "Join the Newsletter →", "#footer-signup");
             return;
           }
           list.textContent = "";
