@@ -81,6 +81,7 @@
     ["--ink", "Main text, dark blocks"],
     ["--accent-ink", "Section labels"],
     ["--pillar-symbol", "Pillars symbol"],
+    ["--pillar-active", "Pillars active link"],
     ["--muted", "Secondary text"],
     ["--accent", "Buttons"],
     ["--accent-hover", "Button & link hover"],
