@@ -80,6 +80,7 @@
     ["--paper-2", "Alternate blocks"],
     ["--ink", "Main text, dark blocks"],
     ["--accent-ink", "Section labels"],
+    ["--pillar-symbol", "Pillars symbol"],
     ["--muted", "Secondary text"],
     ["--accent", "Buttons"],
     ["--accent-hover", "Button & link hover"],
