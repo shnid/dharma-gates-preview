@@ -24,7 +24,8 @@
      One role a line: tools/apply_edits.py rewrites these lines. */
   --role-heading: "IM Fell English", var(--font-display); --weight-heading: 400;  /* h1–h4, team names */
   --role-banner: "EB Garamond", var(--font-display); --weight-banner: 400;      /* Home's banner title; follows headings until picked */
-  --role-body: "EB Garamond", var(--font-body); --weight-body: 400;           /* running text */
+  --role-pagebanner: "EB Garamond", var(--font-display); --weight-pagebanner: 400; /* Inner-page white banner titles (round 6) */
+  --role-body: "IM Fell English", var(--font-body); --weight-body: 400;           /* running text */
   --role-quote: "IM Fell English", var(--font-display); --weight-quote: 400;      /* testimonials */
   --role-number: "EB Garamond", var(--font-display); --weight-number: 400;    /* impact numbers, retreat dates */
   --role-label: "IM Fell English", var(--font-body); --weight-label: 400;         /* navigation, form labels, captions, counters */
@@ -36,6 +37,7 @@
   --size-site: 1;
   --size-heading: 1.15;
   --size-banner: 1;
+  --size-pagebanner: 1;
   --size-body: 1;
   --size-quote: 1;
   --size-number: 1;
@@ -46,6 +48,7 @@
      between 90% and 120%, so text stays readable and headings stay on the screen at 390px. */
   --fs-heading: clamp(0.8, var(--size-site) * var(--size-heading), 1.4);
   --fs-banner: clamp(0.8, var(--size-site) * var(--size-banner), 1.4);
+  --fs-pagebanner: clamp(0.8, var(--size-site) * var(--size-pagebanner), 1.4);
   --fs-body: clamp(0.8, var(--size-site) * var(--size-body), 1.4);
   --fs-quote: clamp(0.8, var(--size-site) * var(--size-quote), 1.4);
   --fs-number: clamp(0.8, var(--size-site) * var(--size-number), 1.4);
@@ -57,6 +60,7 @@
   :root {
     --fs-heading: clamp(0.9, 1 + (var(--size-site) * var(--size-heading) - 1) / 2, 1.2);
     --fs-banner: clamp(0.9, 1 + (var(--size-site) * var(--size-banner) - 1) / 2, 1.2);
+    --fs-pagebanner: clamp(0.9, 1 + (var(--size-site) * var(--size-pagebanner) - 1) / 2, 1.2);
     --fs-body: clamp(0.9, 1 + (var(--size-site) * var(--size-body) - 1) / 2, 1.2);
     --fs-quote: clamp(0.9, 1 + (var(--size-site) * var(--size-quote) - 1) / 2, 1.2);
     --fs-number: clamp(0.9, 1 + (var(--size-site) * var(--size-number) - 1) / 2, 1.2);
@@ -174,10 +178,10 @@ html[data-design="v3"] {
   --paper: #f2f2f2;
   --paper-2: #f1f0ef;
   --ink: #0d7b96;
-  --accent-ink: #ddb627;
+  --accent-ink: #8a6c49;
   --muted: #13a0c3;
   --accent: #0d7b96;
-  --accent-hover: #08586c;
+  --accent-hover: #2698c9;
   --sage: #0e9fc4;
   --sage-soft: #f4e4df;
   --line: #dcdcd8;
@@ -195,7 +199,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; object-position: var(--focus, 50% 30%); }
 a { color: var(--sage); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--accent-hover); }
+a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
 h1, h2, h3, h4 {
   font-family: var(--role-heading); font-weight: var(--weight-heading); line-height: var(--lh-heading); margin: 0 0 var(--stack-heading);
   letter-spacing: var(--track-display); text-wrap: balance; max-inline-size: var(--measure-heading);
@@ -447,18 +451,42 @@ html[data-topbar="clear"] .hero.bleed .wrap { padding-top: calc(var(--header-h) 
     linear-gradient(to top, color-mix(in srgb, var(--scrim) 90%, transparent) 0%, color-mix(in srgb, var(--scrim) 78%, transparent) 50%, color-mix(in srgb, var(--scrim) 66%, transparent) 100%); }
 }
 .page-head.has-photo :is(h1, p:not(.dg-note)) { color: var(--on-dark); text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.page-head.has-photo h1 { font-family: var(--role-pagebanner); font-weight: var(--weight-pagebanner); font-size: calc(var(--step-5) * var(--fs-pagebanner)); }
 .page-head.has-photo a:not(.btn) { color: var(--on-dark); }
+/* Round 6: user-toggleable text effects (heading shadow, letter spacing, uppercase labels, balanced line breaks) */
+html[data-text-shadow="off"] .hero.bleed :is(h1, .lead),
+html[data-text-shadow="off"] .page-head.has-photo :is(h1, p:not(.dg-note)) { text-shadow: none; }
+html[data-heading-tracking="normal"] { --track-display: 0; }
+html[data-label-caps="off"] :is(.rg-month, .scroll-cue) { text-transform: none; letter-spacing: 0; }
+html[data-heading-balance="off"] :is(h1, h2, h3, h4, .carousel blockquote p) { text-wrap: wrap; }
 /* Round 5 (Connect): center the page-head title higher against the background photo */
 .page-head.has-photo.head-centered { align-items: center; padding-block: var(--space-l) var(--space-2xl); text-align: center; }
 .page-head.has-photo.head-centered h1 { margin-inline: auto; text-align: center; }
 .frame { margin: 0; aspect-ratio: var(--frame, 4/3); border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
 .frame img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 30%); }
-/* Round 5 (Donate): centered narrative band and centered full-width diagram */
+/* Round 5 & 6 (Donate): centered narrative band and interactive Offering the Dharma Forward 5-step progression */
 .centered-band { text-align: center; }
 .centered-band > :is(h2, p:not(.dg-note)) { margin-inline: auto; text-align: center; max-inline-size: min(var(--measure), 68ch); }
 .centered-band > .dg-note { margin-inline: auto; }
-.diagram-frame { margin: var(--space-l) auto 0; max-width: 960px; border-radius: var(--radius); overflow: hidden; }
-.diagram-frame img { width: 100%; height: auto; display: block; object-fit: contain; }
+.dharma-flow-wrap { margin-top: var(--space-xl); text-align: center; }
+.dharma-flow-title { font-size: var(--step-2); margin: 0 auto var(--space-2xs); max-inline-size: none; text-align: center; }
+.dharma-flow-sub { margin: 0 auto var(--space-l); color: var(--muted); max-inline-size: 52ch; text-align: center; }
+.dharma-flow { list-style: none; padding: var(--space-xs) 0; margin: 0; display: grid; gap: var(--space-m); grid-template-columns: minmax(0, 1fr); text-align: left; }
+@media (min-width: 640px) { .dharma-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .dharma-flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-m); } }
+.flow-step { position: relative; display: flex; flex-direction: column; gap: var(--space-2xs); background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: var(--space-m) var(--space-s); max-inline-size: none; cursor: default;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.flow-step:is(:hover, :focus, :focus-within) { transform: scale(1.07) translateY(-4px); z-index: 3; border-color: var(--accent-hover);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .12); }
+.flow-step .flow-num { font-family: var(--role-number); font-weight: var(--weight-number); font-size: calc(var(--step-2) * var(--fs-number)); line-height: 1; color: var(--accent-ink); }
+.flow-step h4 { font-size: calc(var(--step-0) * var(--fs-heading)); line-height: 1.25; margin: 0; max-inline-size: none; text-align: left; color: var(--ink); }
+.flow-step p { font-size: calc(var(--step--1) * var(--fs-body)); line-height: 1.45; margin: 0; color: var(--muted); max-inline-size: none; text-align: left; }
+@media (min-width: 1024px) {
+  .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: calc(-0.5 * var(--space-m) - 0.45em); top: 50%; transform: translateY(-50%);
+    color: var(--accent-ink); font-size: 1rem; font-weight: 600; pointer-events: none; transition: opacity .2s ease; }
+  .flow-step:is(:hover, :focus, :focus-within)::after { opacity: 0; }
+}
 
 /* ---------- Layout pieces ---------- */
 .grid { display: grid; gap: var(--grid-gap); }
@@ -478,8 +506,10 @@ html[data-topbar="clear"] .hero.bleed .wrap { padding-top: calc(var(--header-h) 
 .card h3 { margin-top: 0; }
 .card .lead, .card .small-print { color: var(--muted); }
 .card a:not(.btn) { color: var(--sage); }
+.card a:not(.btn):hover { color: var(--accent-hover); text-decoration: underline; }
 .card > .btn, .card .card-foot { margin-top: auto; }
 .card > p + .btn { margin-top: auto; align-self: flex-start; }
+html[data-text-align="center"] .card > p + .btn { align-self: center; }
 .card-foot { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-s); padding-top: var(--space-xs); }
 .card-links { list-style: none; padding: 0; margin: auto 0 0; display: grid; gap: var(--space-2xs); }
 /* Ethics, Safety & Inclusion (A5.6): 2 + 1 from 900px. The third card is a DG note that drops out in visitor view,
@@ -587,7 +617,7 @@ html:not(.js) .rg-loading { display: none; }
 .pillar-name[data-pos="top"] { left: 48.8%; top: 27.7%; }
 .pillar-name[data-pos="right"] { left: 69%; top: 61%; }   /* the two lower names level, inside their strokes */
 .pillar-name[data-pos="left"] { left: 31.4%; top: 61%; }
-.pillar-name:hover, .pillar-name.is-hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.pillar-name:hover, .pillar-name.is-hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
 .pillar-name.is-shown { color: var(--accent-ink); }
 .pillar-name[aria-selected="true"] { font-weight: min(900, calc(var(--weight-pillar) + 200)); color: var(--accent-ink); }
 .pillar-panels { display: grid; }
@@ -830,6 +860,7 @@ html[data-text-align="center"] :is(main > section > .wrap, main > section > .wra
 .switcher .sw-hint { color: #5b5b5b; font-weight: 400; font-size: .76rem; margin: 0; }
 .switcher .sw-edits { display: flex; flex-wrap: wrap; gap: 4px; }
 .switcher .sw-edits button { border: 1px solid #ccc; font-weight: 500; padding: 5px 10px; }
+.switcher .sw-author { width: 100%; padding: 6px 8px; border: 1px solid #ccc; border-radius: 8px; font: inherit; color: #1d1d1d; background: #fff; }
 .switcher .sw-unsaved { color: #8a4b00; font-weight: 600; }
 .switcher .sw-fonts { margin-top: 6px; }
 
@@ -876,6 +907,7 @@ html[data-text-align="center"] :is(main > section > .wrap, main > section > .wra
   .carousel .slide, .carousel .slide.on { transition: none; }
   .carousel .progress { display: none; }
   .pillar-wheel .pw-ink { transition: none; }
+  .flow-step, .flow-step:is(:hover, :focus, :focus-within) { transition: none; transform: none; }
 }
 /* my-edits band photos: start */
 /* Band photos from "my edits" (tools/apply_edits.py): designs 4 and 5 only, like the textures */

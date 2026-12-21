@@ -96,8 +96,9 @@
     "open-gate-fellowship.html": "Open Gate Fellowship", "resources.html": "Resources"
   };
   var SETTINGS = boot.settings || { impactPage: "off", missionVariant: "text", topBar: "white", pillarOrder: "practice-sangha-dana",
-    titleAlign: "left", titleWidth: "medium", textAlign: "left", textWidth: "wide" }; // defaults live in boot.js
-  // Text layout (round 4): each setting's choices, in the order the switcher shows them (site.css says what each does)
+    titleAlign: "left", titleWidth: "medium", textAlign: "left", textWidth: "wide",
+    textShadow: "on", headingTracking: "tight", labelCaps: "on", headingBalance: "on" }; // defaults live in boot.js
+  // Text layout (round 4) & text effects (round 6): each setting's choices, in the order the switcher shows them
   var LAYOUT = {
     titleAlign: [["left", "Left"], ["center", "Centered"], ["right", "Right"]],
     titleWidth: [["narrow", "Narrow", "Short lines: titles break sooner"], ["medium", "Medium", "The default"], ["wide", "Wide", "Longer lines: most titles fit on one"], ["full", "Full", "As wide as the section"]],
@@ -105,7 +106,14 @@
     textWidth: [["narrow", "Narrow", "About 60 characters a line"], ["medium", "Medium", "About 74 characters a line"], ["wide", "Wide", "About 87 characters a line (the default)"], ["full", "Full", "As wide as the section"]]
   };
   var LAYOUT_ATTR = { titleAlign: "title-align", titleWidth: "title-width", textAlign: "text-align", textWidth: "text-width" };
-  var ROLES = boot.roles || ["heading", "banner", "body", "quote", "number", "label", "button", "pillar"];
+  var EFFECTS = {
+    textShadow: [["on", "On"], ["off", "Off", "Removes the subtle dark drop shadow behind white banner titles and text"]],
+    headingTracking: [["tight", "Tight"], ["normal", "Normal", "Removes the slight tightening between heading letters"]],
+    labelCaps: [["on", "On"], ["off", "Off", "Shows dates and small labels in regular casing instead of all caps"]],
+    headingBalance: [["on", "On"], ["off", "Off", "Lets headings wrap naturally instead of balancing line lengths"]]
+  };
+  var EFFECT_ATTR = { textShadow: "text-shadow", headingTracking: "heading-tracking", labelCaps: "label-caps", headingBalance: "heading-balance" };
+  var ROLES = boot.roles || ["heading", "banner", "pagebanner", "body", "quote", "number", "label", "button", "pillar"];
   var SIZE_KEYS = ["site"].concat(ROLES); // text sizes: the whole site, then one per font role (ANI-602)
   var SIZE_DEFAULTS = boot.sizeDefaults || {};
   var ART_SLOTS = ["site.logo", "home.pillars.art"]; // upload slots for the logo and the pillar wheel (applyArt below)
@@ -307,6 +315,12 @@
       row("Title width", buttons(LAYOUT.titleWidth, "data-title-width")) +
       row("Text placement", buttons(LAYOUT.textAlign, "data-text-align")) +
       row("Text width", buttons(LAYOUT.textWidth, "data-text-width")) +
+      '<details class="sw-effects-panel"><summary>Text effects</summary>' +
+      row("Heading shadow", buttons(EFFECTS.textShadow, "data-text-shadow")) +
+      row("Letter spacing", buttons(EFFECTS.headingTracking, "data-heading-tracking")) +
+      row("Uppercase labels", buttons(EFFECTS.labelCaps, "data-label-caps")) +
+      row("Balanced breaks", buttons(EFFECTS.headingBalance, "data-heading-balance")) +
+      "</details>" +
       (hasMission ? row("Mission", buttons([["text", "Text"], ["photo", "Photo"]], "data-mission")) : "") +
       (hasPillars ? row("Pillar wheel", '<select data-pillar-order aria-label="Pillar wheel, clockwise from the top">' + PILLAR_ORDERS.map(function (v) {
         return '<option value="' + v + '">' + v.split("-").map(pillarName).join(", ") + "</option>";
@@ -319,6 +333,7 @@
       '</div><div class="sw-actions"><button type="button" data-colors="copy">Copy hex codes</button><button type="button" data-colors="reset">Reset</button></div></details>' +
       '<details class="sw-fonts-panel"><summary>Edit fonts live</summary><div class="sw-fonts"><p class="sw-hint">Loading the font list…</p></div></details>' +
       row("Site art", '<button type="button" data-art="site.logo" aria-haspopup="dialog">Logo</button>' + (hasPillars ? '<button type="button" data-art="home.pillars.art" aria-haspopup="dialog">Pillars art</button>' : '') + '') +
+      row("Your name", '<input type="text" class="sw-author" data-author maxlength="80" placeholder="e.g. Lyndsey, Sydney, Aaron, BI" aria-label="Your name for saved edits">') +
       row("My edits", '<div class="sw-edits"><button type="button" data-my="save">Save my edits</button><button type="button" data-my="copy">Copy my edits</button>' +
         '<button type="button" data-my="load">Load edits</button><button type="button" data-my="reset" aria-haspopup="true">Reset…</button></div>') +
       '<p class="sw-hint" data-unsaved></p>') +
@@ -535,6 +550,19 @@
     var values = LAYOUT[name].map(function (o) { return o[0]; });
     toggle(LAYOUT_ATTR[name], values, SETTINGS[name], null, siteSetting(name, values));
   });
+  Object.keys(EFFECTS).forEach(function (name) {
+    var values = EFFECTS[name].map(function (o) { return o[0]; });
+    toggle(EFFECT_ATTR[name], values, SETTINGS[name], null, siteSetting(name, values));
+  });
+  var authorInput = sw.querySelector("[data-author]");
+  if (authorInput) {
+    authorInput.value = typeof readEdits().author === "string" ? readEdits().author : "";
+    authorInput.addEventListener("input", function () {
+      var e = readEdits();
+      e.author = authorInput.value.trim().slice(0, 80);
+      writeEdits(e);
+    });
+  }
   // Mission (R11): the text-only statement by default, the photo version one switch away
   if (hasMission) toggle("mission", ["text", "photo"], SETTINGS.missionVariant, "mission", siteSetting("missionVariant", ["text", "photo"]), function (v) {
     document.getElementById("mission").setAttribute("data-variant", v);
