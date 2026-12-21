@@ -326,8 +326,8 @@
   var MAX_INPUT = 40e6;                           // a photo straight off a phone is well under this
   var PHOTO_EDGE = 2000, ART_EDGE = 1200, QUALITY = 0.82;
   var MAX_UPLOAD = 1500000;                       // bytes per stored picture
-  var MAX_UPLOADS = 24;                           // photos in one edits file: about 20, with room to spare
-  var MAX_FILE = 50e6;                            // an edits file with that many photos
+  var MAX_UPLOADS = 40;                           // photos and funder logos in one edits file
+  var MAX_FILE = 75e6;                            // an edits file with that many pictures
   var UP_ID = /^up-[a-z0-9]{6,40}$/;
   var ART_NAMES = { "site.logo": "Logo", "home.pillars.art": "Pillars art" };
   function userError(msg) { var x = new Error(msg); x.user = msg; return x; }
@@ -382,7 +382,7 @@
     return next();
   }
   // Checks a chosen file and turns it into a stored picture: { id, kind, blob, type, w, h, … }
-  function makeUpload(file, kind) {
+  function makeUpload(file, kind, keepAlpha) {
     if (!file) return Promise.reject(userError("No file was chosen."));
     if (file.size > MAX_INPUT) return Promise.reject(userError("That file is over 40 MB. Pick a smaller copy."));
     return file.slice(0, 16).arrayBuffer().then(function (buf) {
@@ -403,7 +403,7 @@
         });
       }
       var s = fitEdge(w0, h0, PHOTO_EDGE);
-      return encode(canvasOf(img, s[0], s[1], "#fff"), false).then(function (r) {
+      return encode(canvasOf(img, s[0], s[1], keepAlpha ? null : "#fff"), !!keepAlpha).then(function (r) {
         return { id: newUploadId(), kind: "photo", blob: r.blob, type: r.blob.type, w: r.w, h: r.h, alt: "", added: nowISO() };
       });
     });
@@ -488,6 +488,7 @@
     if (kind === "background") return "Band background: " + where;
     if (kind === "portrait") { var nm = slot.closest(".person"); return "Team photo: " + (nm ? S.textOf(nm.querySelector(".name")) : id); }
     if (kind === "partner") { var c = slot.closest(".card"), t = c && c.querySelector("h3"); return "Partner photo: " + (t ? S.textOf(t) : id); }
+    if (kind === "logo") { var ln = slot.querySelector(".logo-name"); return "Funder logo: " + (ln ? S.textOf(ln) : id); }
     if (/\.poster$/.test(id)) return "Video poster: " + where;
     return "Photo: " + where;
   }
@@ -524,7 +525,9 @@
     document.body.appendChild(pillLayer);
     pills = [];
     document.querySelectorAll("[data-photo-slot]").forEach(function (slot) {
-      var b = button("Change photo", { class: "dg-pill", "data-for": slot.getAttribute("data-photo-slot"), "aria-label": "Change photo: " + slotLabel(slot).replace(/^[^:]+: /, "") });
+      var isLogo = slot.getAttribute("data-photo-kind") === "logo";
+      var label = isLogo ? "Change logo" : "Change photo";
+      var b = button(label, { class: "dg-pill", "data-for": slot.getAttribute("data-photo-slot"), "aria-label": label + ": " + slotLabel(slot).replace(/^[^:]+: /, "") });
       b.addEventListener("click", function () { openPhotoDrawer(slot, b); });
       pillLayer.appendChild(b);
       pills.push({ btn: b, target: slot, under: !!slot.closest(".hero.bleed") });
@@ -613,7 +616,8 @@
     return S.applyPhotoEdits();
   }
   function openPhotoDrawer(slot, from) {
-    var body = openDrawer("Change photo", from);
+    var isLogo = slot.getAttribute("data-photo-kind") === "logo";
+    var body = openDrawer(isLogo ? "Change logo" : "Change photo", from);
     body.appendChild(el("p", { class: "dg-muted" }, slotLabel(slot)));
     var status = el("p", { class: "dg-status", "aria-live": "polite" });
     body.appendChild(status);
@@ -636,8 +640,8 @@
     var pick = currentPick(slot), current = pick ? pickKey(pick) : (defaultPhotoId(slot) ? "p:" + defaultPhotoId(slot) : "");
     var choose = function (p, fresh) {
       current = p.upload ? "u:" + p.id : "p:" + p.id;
-      var f = p.upload && kind === "portrait" ? { x: 0.5, y: 0.3 } : { x: p.focal.x, y: p.focal.y };
-      var next = pickFor(p, f, "cover");
+      var f = p.upload && kind === "portrait" ? { x: 0.5, y: 0.3 } : kind === "logo" ? { x: 0.5, y: 0.5 } : { x: p.focal.x, y: p.focal.y };
+      var next = pickFor(p, f, kind === "logo" ? "contain" : "cover");
       return savePick(slot, next).then(function () {
         drawMine();
         drawGrid();
@@ -649,15 +653,15 @@
     };
     // Upload your own (ANI-602)
     var upBox = el("div", { class: "dg-upload" });
-    upBox.appendChild(button("Upload your own photo", { class: "dg-btn dg-primary" }, function () {
+    upBox.appendChild(button(kind === "logo" ? "Upload funder logo" : "Upload your own photo", { class: "dg-btn dg-primary" }, function () {
       if (photoUploadsBesides(slot) >= MAX_UPLOADS) {
         upBox.querySelector(".dg-upload-msg").textContent = "You've used " + MAX_UPLOADS + " uploaded photos, the most one saved file can carry. To add another, put a library photo back in one of those spots.";
         return;
       }
       pickFile(function (file) {
         upBox.querySelector(".dg-upload-msg").textContent = "";
-        status.textContent = "Preparing your photo…";
-        makeUpload(file, "photo").then(function (rec) {
+        status.textContent = kind === "logo" ? "Preparing your logo…" : "Preparing your photo…";
+        makeUpload(file, "photo", kind === "logo").then(function (rec) {
           return S.uploads.put(rec).then(function () { return S.uploadPhoto(rec.id); });
         }).then(function (p) {
           if (!p) throw userError("The photo was stored but couldn't be read back. Try again.");

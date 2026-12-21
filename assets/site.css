@@ -8,7 +8,6 @@
   --on-dark: var(--paper);                                            /* text on dark blocks */
   --on-dark-muted: color-mix(in srgb, var(--on-dark) 80%, var(--ink)); /* secondary text on dark blocks */
   --on-accent: #fff;                                                  /* button text */
-  --accent-hover: var(--accent-ink);                                  /* button hover */
   --surface: #fff;                                                    /* cards, forms, dialogs */
   --dark-bg: var(--ink);                                              /* dark full-width bands */
   --footer-ink: var(--on-dark);
@@ -24,25 +23,25 @@
   /* Font roles ("Edit fonts live", BRIEF B3). The editor changes only these; the two stacks above stay fixed.
      One role a line: tools/apply_edits.py rewrites these lines. */
   --role-heading: "IM Fell English", var(--font-display); --weight-heading: 400;  /* h1–h4, team names */
-  --role-banner: var(--role-heading); --weight-banner: var(--weight-heading);      /* Home's banner title; follows headings until picked */
+  --role-banner: "EB Garamond", var(--font-display); --weight-banner: 400;      /* Home's banner title; follows headings until picked */
   --role-body: "EB Garamond", var(--font-body); --weight-body: 400;           /* running text */
   --role-quote: "IM Fell English", var(--font-display); --weight-quote: 400;      /* testimonials */
   --role-number: "EB Garamond", var(--font-display); --weight-number: 400;    /* impact numbers, retreat dates */
-  --role-label: "EB Garamond", var(--font-body); --weight-label: 500;         /* navigation, form labels, captions, counters */
+  --role-label: "IM Fell English", var(--font-body); --weight-label: 400;         /* navigation, form labels, captions, counters */
   --role-button: "EB Garamond", var(--font-body); --weight-button: 700;       /* buttons, tabs, carousel controls */
   --role-pillar: "EB Garamond", var(--font-body); --weight-pillar: 400;       /* Three Pillars Graphic Titles: the names on Home's wheel (round 4) */
 
   /* Text sizes ("Edit fonts live", ANI-602): a multiplier for the whole site and one per role, 0.8–1.4. One a line:
      tools/apply_edits.py rewrites these lines (boot.js's SIZE_DEFAULTS holds the same, in percent). */
   --size-site: 1;
-  --size-heading: 1;
+  --size-heading: 1.15;
   --size-banner: 1;
   --size-body: 1;
   --size-quote: 1;
   --size-number: 1;
-  --size-label: 1;
-  --size-button: 1;
-  --size-pillar: 1;
+  --size-label: 1.05;
+  --size-button: 0.95;
+  --size-pillar: 1.2;
   /* What each role's type steps are multiplied by: site × role, kept between 80% and 140%. Phones get half the change,
      between 90% and 120%, so text stays readable and headings stay on the screen at 390px. */
   --fs-heading: clamp(0.8, var(--size-site) * var(--size-heading), 1.4);
@@ -122,17 +121,18 @@ html[data-text-width="narrow"] { --measure: 48ch; --measure-lead: 32ch; --measur
 html[data-text-width="medium"] { --measure: 58ch; --measure-lead: 36ch; --measure-hero: 42ch; }
 html[data-text-width="full"] { --measure: none; --measure-lead: none; --measure-hero: none; }
 
-/* ---------- The ten color slots ----------
+/* ---------- The eleven color slots ----------
    1 Page background      --paper
    2 Alternate block      --paper-2
    3 Main text, dark blocks --ink
-   4 Section labels       --accent-ink   (also the button hover and the focus ring)
+   4 Section labels       --accent-ink
    5 Secondary text       --muted
    6 Buttons              --accent
-   7 Links and tags       --sage         (light tag background: --sage-soft)
+   6b Button & link hover --accent-hover  (its own slot since round 5, apart from section labels)
+   7 Links and tags       --sage          (light tag background: --sage-soft)
    8 Lines                --line
    9 Labels on dark blocks --on-dark-label
-   10 Footer              --footer-bg    (its own slot since round 2, so it never matches a dark band) */
+   10 Footer              --footer-bg     (its own slot since round 2, so it never matches a dark band) */
 
 /* V1 Earth: Lyndsey's starter palette (Palette 1, 2026-10-15), plus lighter and darker shades.
    Also the base for V4 Textured. */
@@ -143,6 +143,7 @@ html[data-design="v1"], html[data-design="v4"] {
   --accent-ink: #7a3f17;
   --muted: #654530;
   --accent: #995626;         /* Lyndsey: footer banner, buttons */
+  --accent-hover: #7a3f17;
   --sage: #7a3f17;
   --sage-soft: #efe2d3;
   --line: #e2cfb9;
@@ -160,6 +161,7 @@ html[data-design="v1"], html[data-design="v4"] {
   --accent-ink: #174a78;
   --muted: #4a5b73;
   --accent: #1f5f99;
+  --accent-hover: #174a78;
   --sage: #1a6478;
   --sage-soft: #e1eff2;
   --line: #d3e0ec;
@@ -169,17 +171,18 @@ html[data-design="v1"], html[data-design="v4"] {
 
 /* V3 Ink (wildcard): sumi black on cool rice-paper white, one vermilion accent like a seal stamp. No beige. */
 html[data-design="v3"] {
-  --paper: #f5f5f3;
-  --paper-2: #e6e5e5;
-  --ink: #356069;
-  --accent-ink: #356069;
-  --muted: #356069;
-  --accent: #356069;
-  --sage: #8d6611;
+  --paper: #f2f2f2;
+  --paper-2: #f1f0ef;
+  --ink: #0d7b96;
+  --accent-ink: #ddb627;
+  --muted: #13a0c3;
+  --accent: #0d7b96;
+  --accent-hover: #08586c;
+  --sage: #0e9fc4;
   --sage-soft: #f4e4df;
   --line: #dcdcd8;
   --on-dark-label: #f2a690;
-  --footer-bg: #356069;
+  --footer-bg: #0d7b96;
 }
 
 /* ---------- Base ---------- */
@@ -192,7 +195,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; object-position: var(--focus, 50% 30%); }
 a { color: var(--sage); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--accent-ink); }
+a:hover { color: var(--accent-hover); }
 h1, h2, h3, h4 {
   font-family: var(--role-heading); font-weight: var(--weight-heading); line-height: var(--lh-heading); margin: 0 0 var(--stack-heading);
   letter-spacing: var(--track-display); text-wrap: balance; max-inline-size: var(--measure-heading);
@@ -378,11 +381,11 @@ html[data-topbar="clear"] body[data-page="index.html"] header.site .brand img { 
 .dark .btn.ghost:hover, .hero.bleed .btn.ghost:hover, .page-head.has-photo .btn.ghost:hover { background: var(--on-dark); color: var(--ink) !important; }
 
 /* ---------- Focus (A1.14): never currentColor, which vanishes on filled buttons ---------- */
-:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
 .dark :focus-visible, .hero.bleed :focus-visible, .page-head.has-photo :focus-visible, footer.site :focus-visible,
 html[data-topbar="clear"] body[data-page="index.html"] header.site:not(.is-solid) :focus-visible { outline-color: var(--on-dark); }
 html[data-topbar="clear"] body[data-page="index.html"] header.site:not(.is-solid) li.has-menu ul :focus-visible,
-.dark .card :focus-visible { outline-color: var(--accent-ink); }
+.dark .card :focus-visible { outline-color: var(--accent-hover); }
 
 /* ---------- Home hero (R8) ---------- */
 .hero.bleed { position: relative; min-height: calc(100vh - var(--bar-h, 0px) - var(--header-h)); min-height: calc(100svh - var(--bar-h, 0px) - var(--header-h));
@@ -445,8 +448,17 @@ html[data-topbar="clear"] .hero.bleed .wrap { padding-top: calc(var(--header-h) 
 }
 .page-head.has-photo :is(h1, p:not(.dg-note)) { color: var(--on-dark); text-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .page-head.has-photo a:not(.btn) { color: var(--on-dark); }
+/* Round 5 (Connect): center the page-head title higher against the background photo */
+.page-head.has-photo.head-centered { align-items: center; padding-block: var(--space-l) var(--space-2xl); text-align: center; }
+.page-head.has-photo.head-centered h1 { margin-inline: auto; text-align: center; }
 .frame { margin: 0; aspect-ratio: var(--frame, 4/3); border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
 .frame img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 30%); }
+/* Round 5 (Donate): centered narrative band and centered full-width diagram */
+.centered-band { text-align: center; }
+.centered-band > :is(h2, p:not(.dg-note)) { margin-inline: auto; text-align: center; max-inline-size: min(var(--measure), 68ch); }
+.centered-band > .dg-note { margin-inline: auto; }
+.diagram-frame { margin: var(--space-l) auto 0; max-width: 960px; border-radius: var(--radius); overflow: hidden; }
+.diagram-frame img { width: 100%; height: auto; display: block; object-fit: contain; }
 
 /* ---------- Layout pieces ---------- */
 .grid { display: grid; gap: var(--grid-gap); }
@@ -459,6 +471,8 @@ html[data-topbar="clear"] .hero.bleed .wrap { padding-top: calc(var(--header-h) 
 @media (min-width: 900px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two.center { align-items: center; } }
 .split { display: grid; gap: var(--space-xl); align-items: start; }
 @media (min-width: 1024px) { .split { grid-template-columns: 7fr 5fr; } }
+/* Round 5 (Monastic Advising): compact side-by-side layout for How Advising Works */
+#how .split { align-items: center; gap: var(--space-l); }
 .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--card-pad); color: var(--ink); }
 .card > :last-child { margin-bottom: 0; }
 .card h3 { margin-top: 0; }
@@ -498,6 +512,8 @@ html:not(.js) .ep-preview { display: none; }
 .ep-preview.is-off .ep-bar, .ep-preview.is-off .ep-time { display: none; }
 .ep-link { margin-top: auto; font-weight: 600; }
 .dark .ep-link { color: var(--on-dark); }
+/* Round 5 (Resources): extra breathing room between podcast episodes and the listen-links row */
+#podcast .cta-row { margin-top: var(--space-xl); }
 
 /* ---------- Open Gate Fellowship (round 4): a short list with marks, and the registration timeline (a date, then the
    step, on a line down the left) ---------- */
@@ -511,17 +527,21 @@ html:not(.js) .ep-preview { display: none; }
 @media (min-width: 900px) { .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 0; border-top: 2px solid var(--line); }
   .timeline li { padding: var(--space-s) var(--space-s) 0 0; } .timeline li::before { left: 0; top: -7px; } }
 
-/* ---------- Home: mission (R11) ---------- */
-.mission h2 { font-size: calc(var(--step-4) * var(--fs-heading)); max-inline-size: var(--measure-statement); }
+/* ---------- Home: mission (R11; round 5: tighter bottom space, header centered in line with Retreats & Events) ---------- */
+.mission.band-calm { padding-block: var(--section-y) var(--space-xl); }
+.mission h2 { font-size: calc(var(--step-4) * var(--fs-heading)); max-inline-size: var(--measure-statement); margin-inline: auto; text-align: center; }
 .mission-photo { --frame: 4/3; }
 html:not([data-mission="photo"]) .mission-photo { display: none; }
 @media (min-width: 1024px) {
   .mission .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center; }
-  .mission-text { grid-column: 2 / 11; }
+  .mission-text { grid-column: 2 / 12; }
   html[data-mission="photo"] .mission-text { grid-column: 1 / 7; }
   html[data-mission="photo"] .mission-photo { grid-column: 7 / 13; }
 }
 @media (max-width: 1023px) { .mission-photo { margin-top: var(--space-l); } }
+
+/* Round 5 (Retreats & Events): clear separation between Daylong Events and Multi-Day Retreats */
+#upcoming .wrap > #multi-day-retreats { margin-top: var(--section-y); padding-top: var(--space-xl); border-top: 1px solid var(--line); }
 
 /* ---------- Retreat Guru rows (A3) ---------- */
 .rg-rows { list-style: none; padding: 0; margin: 0; }
@@ -683,7 +703,7 @@ form.stack .btn { justify-self: start; }
 .person .name { font-family: var(--role-heading); font-size: calc(var(--step-1) * var(--fs-heading)); line-height: var(--lh-heading); }
 .person .role { font-size: calc(var(--step--1) * var(--fs-body)); color: var(--muted); }
 .person .read { margin-top: auto; padding-top: var(--space-2xs); font-size: calc(var(--step--1) * var(--fs-body)); color: var(--sage); text-decoration: underline; text-underline-offset: 3px; }
-.person:hover .read { color: var(--accent-ink); }
+.person:hover .read { color: var(--accent-hover); }
 .person:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 dialog.bio { width: min(40rem, calc(100% - 2 * var(--gutter))); max-height: calc(100dvh - 2 * var(--space-m)); padding: 0; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
 dialog.bio::backdrop { background: rgba(0, 0, 0, .55); }
@@ -701,13 +721,16 @@ dialog.bio::backdrop { background: rgba(0, 0, 0, .55); }
   .bio-head { grid-template-columns: 5rem minmax(0, 1fr); }
 }
 
-/* ---------- Supported By (R15) ---------- */
+/* ---------- Supported By (R15; round 5: uploadable funder logos at uniform size) ---------- */
 .logos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s); align-items: stretch; }
 @media (min-width: 1100px) { .logos { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .logos li { max-inline-size: none; display: flex; }
-.logos a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; color: var(--ink); text-decoration: none; }
-.logos img { height: 52px; width: auto; max-width: 180px; object-fit: contain; object-position: 50% 50%; }
-.logo-tile { padding: var(--space-2xs) var(--space-xs); border: 1px solid var(--line); border-radius: 8px; font-size: calc(var(--step--1) * var(--fs-body)); line-height: 1.3; text-align: center; }
+.logos a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 76px; color: var(--ink); text-decoration: none; background: var(--surface); }
+.logos .logo-slot { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; }
+.logos img, .logos .logo-slot img[data-picked] { height: 52px; width: 100%; max-width: 160px; object-fit: contain !important; object-position: 50% 50%; }
+.logos .logo-slot img[data-picked] ~ .logo-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.logo-tile { padding: var(--space-xs) var(--space-s); border: 1px solid var(--line); border-radius: 8px; font-size: calc(var(--step--1) * var(--fs-body)); line-height: 1.3; text-align: center; transition: border-color .15s ease, color .15s ease; }
+.logo-tile:hover { border-color: color-mix(in srgb, var(--accent-hover) 55%, var(--line)); color: var(--accent-hover); }
 
 /* ---------- Partner centers (A4), on Monastic Advising and, since round 4, on Home. Three across from 900px (nine
    centers, three rows), two from 560px. Each card has a small 3:2 photo on top, like DG's current home page: the

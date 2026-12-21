@@ -1,5 +1,5 @@
 {
- "asOf": "2026-10-23",
+ "asOf": "2026-12-21",
  "note": "The photo library for the image picker (BRIEF B4). tools/build_photo_library.py appends new photos; every src listed here is copied into preview/. Never add logo concepts.",
  "photos": [
   {
@@ -405,6 +405,998 @@
     "outdoors",
     "video"
    ]
+  },
+  {
+   "id": "upload-aa70b39cdfcb",
+   "alt": "Portrait of Dorlöp Rinpoché, Dr. Hun Lye",
+   "w": 1334,
+   "h": 2000,
+   "orientation": "portrait",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-aa70b39cdfcb-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-aa70b39cdfcb-1280.jpg",
+     "w": 1280
+    },
+    "1334": {
+     "src": "assets/img/uploads/upload-aa70b39cdfcb-1334.jpg",
+     "w": 1334
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-aa70b39cdfcb-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-aa70b39cdfcb-1280.webp",
+     "w": 1280
+    },
+    "1334": {
+     "src": "assets/img/uploads/upload-aa70b39cdfcb-1334.webp",
+     "w": 1334
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-7375ce85232f",
+   "alt": "Portrait of Sydney Slavitt",
+   "w": 1500,
+   "h": 2000,
+   "orientation": "portrait",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-7375ce85232f-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-7375ce85232f-1280.jpg",
+     "w": 1280
+    },
+    "1500": {
+     "src": "assets/img/uploads/upload-7375ce85232f-1500.jpg",
+     "w": 1500
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-7375ce85232f-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-7375ce85232f-1280.webp",
+     "w": 1280
+    },
+    "1500": {
+     "src": "assets/img/uploads/upload-7375ce85232f-1500.webp",
+     "w": 1500
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-11edbe2fd32f",
+   "alt": "Portrait of Aaron Stryker",
+   "w": 1600,
+   "h": 1600,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-11edbe2fd32f-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-11edbe2fd32f-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-11edbe2fd32f-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-11edbe2fd32f-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-11edbe2fd32f-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-11edbe2fd32f-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-34dc95ae68d9",
+   "alt": "Portrait of Kathy Park JDPSN",
+   "w": 1226,
+   "h": 2000,
+   "orientation": "portrait",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-34dc95ae68d9-640.jpg",
+     "w": 640
+    },
+    "1226": {
+     "src": "assets/img/uploads/upload-34dc95ae68d9-1226.jpg",
+     "w": 1226
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-34dc95ae68d9-640.webp",
+     "w": 640
+    },
+    "1226": {
+     "src": "assets/img/uploads/upload-34dc95ae68d9-1226.webp",
+     "w": 1226
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-1cb8d92e4ebb",
+   "alt": "Zen Mountain Monastery main building in Mt Tremper, New York",
+   "w": 1000,
+   "h": 667,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-1cb8d92e4ebb-640.jpg",
+     "w": 640
+    },
+    "1000": {
+     "src": "assets/img/uploads/upload-1cb8d92e4ebb-1000.jpg",
+     "w": 1000
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-1cb8d92e4ebb-640.webp",
+     "w": 640
+    },
+    "1000": {
+     "src": "assets/img/uploads/upload-1cb8d92e4ebb-1000.webp",
+     "w": 1000
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload",
+    "partner"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-d99fe7aa349d",
+   "alt": "Portrait of Jonathan Hochman",
+   "w": 1242,
+   "h": 1249,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-d99fe7aa349d-640.jpg",
+     "w": 640
+    },
+    "1242": {
+     "src": "assets/img/uploads/upload-d99fe7aa349d-1242.jpg",
+     "w": 1242
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-d99fe7aa349d-640.webp",
+     "w": 640
+    },
+    "1242": {
+     "src": "assets/img/uploads/upload-d99fe7aa349d-1242.webp",
+     "w": 1242
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-92d6e5da4cad",
+   "alt": "Portrait of Benjamin Haynes",
+   "w": 1587,
+   "h": 1190,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-92d6e5da4cad-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-92d6e5da4cad-1280.jpg",
+     "w": 1280
+    },
+    "1587": {
+     "src": "assets/img/uploads/upload-92d6e5da4cad-1587.jpg",
+     "w": 1587
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-92d6e5da4cad-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-92d6e5da4cad-1280.webp",
+     "w": 1280
+    },
+    "1587": {
+     "src": "assets/img/uploads/upload-92d6e5da4cad-1587.webp",
+     "w": 1587
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-c10940ed891c",
+   "alt": "Portrait of Chris Keevil",
+   "w": 1600,
+   "h": 1600,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-c10940ed891c-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-c10940ed891c-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-c10940ed891c-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-c10940ed891c-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-c10940ed891c-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-c10940ed891c-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-5a17945113a2",
+   "alt": "Meditation hall with cushions at Urban Dharma",
+   "w": 1600,
+   "h": 1067,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-5a17945113a2-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-5a17945113a2-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-5a17945113a2-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-5a17945113a2-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-5a17945113a2-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-5a17945113a2-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload",
+    "partner"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-3c67e009fc66",
+   "alt": "Portrait of Miles Bukiet",
+   "w": 1102,
+   "h": 734,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-3c67e009fc66-640.jpg",
+     "w": 640
+    },
+    "1102": {
+     "src": "assets/img/uploads/upload-3c67e009fc66-1102.jpg",
+     "w": 1102
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-3c67e009fc66-640.webp",
+     "w": 640
+    },
+    "1102": {
+     "src": "assets/img/uploads/upload-3c67e009fc66-1102.webp",
+     "w": 1102
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-15184c3e7ec8",
+   "alt": "Wonderwell Mountain Refuge at Natural Dharma Fellowship",
+   "w": 1024,
+   "h": 671,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-15184c3e7ec8-640.jpg",
+     "w": 640
+    },
+    "1024": {
+     "src": "assets/img/uploads/upload-15184c3e7ec8-1024.jpg",
+     "w": 1024
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-15184c3e7ec8-640.webp",
+     "w": 640
+    },
+    "1024": {
+     "src": "assets/img/uploads/upload-15184c3e7ec8-1024.webp",
+     "w": 1024
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload",
+    "partner"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-d9b58e65a97b",
+   "alt": "Portrait of Kim Nolan",
+   "w": 396,
+   "h": 396,
+   "orientation": "landscape",
+   "src": {
+    "396": {
+     "src": "assets/img/uploads/upload-d9b58e65a97b-396.jpg",
+     "w": 396
+    }
+   },
+   "webp": {
+    "396": {
+     "src": "assets/img/uploads/upload-d9b58e65a97b-396.webp",
+     "w": 396
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-a8975298c740",
+   "alt": "Portrait of Guo Gu",
+   "w": 1600,
+   "h": 1600,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-a8975298c740-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-a8975298c740-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-a8975298c740-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-a8975298c740-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-a8975298c740-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-a8975298c740-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-e50d3b3bf29b",
+   "alt": "Portrait of Rabbi David Leipziger Teva",
+   "w": 263,
+   "h": 263,
+   "orientation": "landscape",
+   "src": {
+    "263": {
+     "src": "assets/img/uploads/upload-e50d3b3bf29b-263.jpg",
+     "w": 263
+    }
+   },
+   "webp": {
+    "263": {
+     "src": "assets/img/uploads/upload-e50d3b3bf29b-263.webp",
+     "w": 263
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-d4fad1286618",
+   "alt": "Portrait of Aggadhamma Bhikkhu",
+   "w": 1231,
+   "h": 1199,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-d4fad1286618-640.jpg",
+     "w": 640
+    },
+    "1231": {
+     "src": "assets/img/uploads/upload-d4fad1286618-1231.jpg",
+     "w": 1231
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-d4fad1286618-640.webp",
+     "w": 640
+    },
+    "1231": {
+     "src": "assets/img/uploads/upload-d4fad1286618-1231.webp",
+     "w": 1231
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-9eda09c2898b",
+   "alt": "Portrait of Blessing Dolenz",
+   "w": 1600,
+   "h": 1600,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-9eda09c2898b-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-9eda09c2898b-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-9eda09c2898b-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-9eda09c2898b-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-9eda09c2898b-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-9eda09c2898b-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-11f3ee4fe7b7",
+   "alt": "Portrait of Nina Jakobson",
+   "w": 1600,
+   "h": 1600,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-11f3ee4fe7b7-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-11f3ee4fe7b7-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-11f3ee4fe7b7-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-11f3ee4fe7b7-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-11f3ee4fe7b7-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-11f3ee4fe7b7-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-c788e2a8ce21",
+   "alt": "Portrait of Navin Amarasuriya",
+   "w": 796,
+   "h": 782,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-c788e2a8ce21-640.jpg",
+     "w": 640
+    },
+    "796": {
+     "src": "assets/img/uploads/upload-c788e2a8ce21-796.jpg",
+     "w": 796
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-c788e2a8ce21-640.webp",
+     "w": 640
+    },
+    "796": {
+     "src": "assets/img/uploads/upload-c788e2a8ce21-796.webp",
+     "w": 796
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-4ef85475792a",
+   "alt": "Portrait of Sensei Kisei Costenbader",
+   "w": 1600,
+   "h": 1600,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-4ef85475792a-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-4ef85475792a-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-4ef85475792a-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-4ef85475792a-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-4ef85475792a-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-4ef85475792a-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-5bd0ba921e86",
+   "alt": "Portrait of Bo-Mi Choi",
+   "w": 650,
+   "h": 554,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-5bd0ba921e86-640.jpg",
+     "w": 640
+    },
+    "650": {
+     "src": "assets/img/uploads/upload-5bd0ba921e86-650.jpg",
+     "w": 650
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-5bd0ba921e86-640.webp",
+     "w": 640
+    },
+    "650": {
+     "src": "assets/img/uploads/upload-5bd0ba921e86-650.webp",
+     "w": 650
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-f1f1326fd6b9",
+   "alt": "Portrait of Dr. Nikki Mirghafori",
+   "w": 800,
+   "h": 1200,
+   "orientation": "portrait",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-f1f1326fd6b9-640.jpg",
+     "w": 640
+    },
+    "800": {
+     "src": "assets/img/uploads/upload-f1f1326fd6b9-800.jpg",
+     "w": 800
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-f1f1326fd6b9-640.webp",
+     "w": 640
+    },
+    "800": {
+     "src": "assets/img/uploads/upload-f1f1326fd6b9-800.webp",
+     "w": 800
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-c2a24a747e43",
+   "alt": "Portrait of Lyndsey Harrington",
+   "w": 1551,
+   "h": 2000,
+   "orientation": "portrait",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-c2a24a747e43-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-c2a24a747e43-1280.jpg",
+     "w": 1280
+    },
+    "1551": {
+     "src": "assets/img/uploads/upload-c2a24a747e43-1551.jpg",
+     "w": 1551
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-c2a24a747e43-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-c2a24a747e43-1280.webp",
+     "w": 1280
+    },
+    "1551": {
+     "src": "assets/img/uploads/upload-c2a24a747e43-1551.webp",
+     "w": 1551
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-95e2e421b53a",
+   "alt": "Portrait of Roshi Geoffrey Shugen Arnold",
+   "w": 974,
+   "h": 974,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-95e2e421b53a-640.jpg",
+     "w": 640
+    },
+    "974": {
+     "src": "assets/img/uploads/upload-95e2e421b53a-974.jpg",
+     "w": 974
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-95e2e421b53a-640.webp",
+     "w": 640
+    },
+    "974": {
+     "src": "assets/img/uploads/upload-95e2e421b53a-974.webp",
+     "w": 974
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "tags": [
+    "upload",
+    "team"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-b73efce51d74",
+   "alt": "Boulder Zen Center building on a green lawn",
+   "w": 1600,
+   "h": 1066,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-b73efce51d74-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-b73efce51d74-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-b73efce51d74-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-b73efce51d74-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-b73efce51d74-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-b73efce51d74-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload",
+    "partner"
+   ],
+   "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
   }
  ]
 }
