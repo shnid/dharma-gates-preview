@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-21",
+ "asOf": "2026-12-23",
  "note": "The photo library for the image picker (BRIEF B4). tools/build_photo_library.py appends new photos; every src listed here is copied into preview/. Never add logo concepts.",
  "photos": [
   {
@@ -1395,6 +1395,381 @@
     "partner"
    ],
    "added": "2026-12-21",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-8937276d33a8",
+   "alt": "Hemera Foundation emblem",
+   "w": 592,
+   "h": 243,
+   "orientation": "panorama",
+   "src": {
+    "592": {
+     "src": "assets/img/uploads/upload-8937276d33a8-592.jpg",
+     "w": 592
+    }
+   },
+   "webp": {
+    "592": {
+     "src": "assets/img/uploads/upload-8937276d33a8-592.webp",
+     "w": 592
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-f176a4bebc83",
+   "alt": "Bess Family Foundation wordmark",
+   "w": 1600,
+   "h": 512,
+   "orientation": "panorama",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-f176a4bebc83-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-f176a4bebc83-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-f176a4bebc83-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-f176a4bebc83-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-f176a4bebc83-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-f176a4bebc83-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-ad6c7247de89",
+   "alt": "Wesleyan University Patricelli Center for Entrepreneurship wordmark",
+   "w": 1390,
+   "h": 590,
+   "orientation": "panorama",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-ad6c7247de89-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-ad6c7247de89-1280.jpg",
+     "w": 1280
+    },
+    "1390": {
+     "src": "assets/img/uploads/upload-ad6c7247de89-1390.jpg",
+     "w": 1390
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-ad6c7247de89-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-ad6c7247de89-1280.webp",
+     "w": 1280
+    },
+    "1390": {
+     "src": "assets/img/uploads/upload-ad6c7247de89-1390.webp",
+     "w": 1390
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-9ce827eb63cf",
+   "alt": "Multi-tiered stone pagoda standing beside the meditation hall at Great Vow Zen Monastery",
+   "w": 1600,
+   "h": 1065,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-9ce827eb63cf-640.jpg",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-9ce827eb63cf-1280.jpg",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-9ce827eb63cf-1600.jpg",
+     "w": 1600
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-9ce827eb63cf-640.webp",
+     "w": 640
+    },
+    "1280": {
+     "src": "assets/img/uploads/upload-9ce827eb63cf-1280.webp",
+     "w": 1280
+    },
+    "1600": {
+     "src": "assets/img/uploads/upload-9ce827eb63cf-1600.webp",
+     "w": 1600
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-db48db4fa0eb",
+   "alt": "New Earth Foundation emblem",
+   "w": 300,
+   "h": 300,
+   "orientation": "landscape",
+   "src": {
+    "300": {
+     "src": "assets/img/uploads/upload-db48db4fa0eb-300.jpg",
+     "w": 300
+    }
+   },
+   "webp": {
+    "300": {
+     "src": "assets/img/uploads/upload-db48db4fa0eb-300.webp",
+     "w": 300
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-6a2ab2dd7563",
+   "alt": "Colorful Tibetan Buddhist temple and front lawn at Padma Samye Ling",
+   "w": 640,
+   "h": 479,
+   "orientation": "landscape",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-6a2ab2dd7563-640.jpg",
+     "w": 640
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-6a2ab2dd7563-640.webp",
+     "w": 640
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-bdd0d34c404f",
+   "alt": "Khyentse Foundation emblem",
+   "w": 200,
+   "h": 200,
+   "orientation": "landscape",
+   "src": {
+    "200": {
+     "src": "assets/img/uploads/upload-bdd0d34c404f-200.jpg",
+     "w": 200
+    }
+   },
+   "webp": {
+    "200": {
+     "src": "assets/img/uploads/upload-bdd0d34c404f-200.webp",
+     "w": 200
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-08bc1272b5a7",
+   "alt": "The Frederick P. Lenz Foundation for American Buddhism emblem",
+   "w": 503,
+   "h": 173,
+   "orientation": "panorama",
+   "src": {
+    "503": {
+     "src": "assets/img/uploads/upload-08bc1272b5a7-503.jpg",
+     "w": 503
+    }
+   },
+   "webp": {
+    "503": {
+     "src": "assets/img/uploads/upload-08bc1272b5a7-503.webp",
+     "w": 503
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-8cb2ca631959",
+   "alt": "Carved wooden entrance sign in front of the Tallahassee Chan Center",
+   "w": 499,
+   "h": 375,
+   "orientation": "landscape",
+   "src": {
+    "499": {
+     "src": "assets/img/uploads/upload-8cb2ca631959-499.jpg",
+     "w": 499
+    }
+   },
+   "webp": {
+    "499": {
+     "src": "assets/img/uploads/upload-8cb2ca631959-499.webp",
+     "w": 499
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-bb0a328fb49e",
+   "alt": "Traditional Korean Buddhist temple courtyard framed by autumn maples at Woljeongsa Temple",
+   "w": 533,
+   "h": 375,
+   "orientation": "landscape",
+   "src": {
+    "533": {
+     "src": "assets/img/uploads/upload-bb0a328fb49e-533.jpg",
+     "w": 533
+    }
+   },
+   "webp": {
+    "533": {
+     "src": "assets/img/uploads/upload-bb0a328fb49e-533.webp",
+     "w": 533
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
+   "cleared": true,
+   "source": "uploaded in the preview"
+  },
+  {
+   "id": "upload-c232b602deeb",
+   "alt": "Historic cedar-shingled farmhouse surrounded by trees at the Barre Center for Buddhist Studies",
+   "w": 1000,
+   "h": 500,
+   "orientation": "panorama",
+   "src": {
+    "640": {
+     "src": "assets/img/uploads/upload-c232b602deeb-640.jpg",
+     "w": 640
+    },
+    "1000": {
+     "src": "assets/img/uploads/upload-c232b602deeb-1000.jpg",
+     "w": 1000
+    }
+   },
+   "webp": {
+    "640": {
+     "src": "assets/img/uploads/upload-c232b602deeb-640.webp",
+     "w": 640
+    },
+    "1000": {
+     "src": "assets/img/uploads/upload-c232b602deeb-1000.webp",
+     "w": 1000
+    }
+   },
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "tags": [
+    "upload"
+   ],
+   "added": "2026-12-23",
    "cleared": true,
    "source": "uploaded in the preview"
   }
