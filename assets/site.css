@@ -35,9 +35,9 @@
   /* Text sizes ("Edit fonts live", ANI-602): a multiplier for the whole site and one per role, 0.8–1.4. One a line:
      tools/apply_edits.py rewrites these lines (boot.js's SIZE_DEFAULTS holds the same, in percent). */
   --size-site: 1;
-  --size-heading: 1.15;
-  --size-banner: 1;
-  --size-pagebanner: 1;
+  --size-heading: 1.25;
+  --size-banner: 1.15;
+  --size-pagebanner: 1.2;
   --size-body: 1;
   --size-quote: 1;
   --size-number: 1;

@@ -6,7 +6,7 @@
   var h = document.documentElement;
   // Site settings: the defaults for anyone who hasn't changed them. Changes are stored in "my edits" and exported;
   // tools/apply_edits.py rewrites this line when Anid applies them.
-  var SETTINGS = { impactPage: "off", missionVariant: "text", topBar: "clear", pillarOrder: "practice-sangha-dana", titleAlign: "center", titleWidth: "full", textAlign: "center", textWidth: "full", textShadow: "on", headingTracking: "tight", labelCaps: "on", headingBalance: "on" };
+  var SETTINGS = { impactPage: "off", missionVariant: "text", topBar: "clear", pillarOrder: "practice-sangha-dana", titleAlign: "center", titleWidth: "full", textAlign: "center", textWidth: "full", textShadow: "off", headingTracking: "tight", labelCaps: "on", headingBalance: "on" };
   // Each font role's default family and weight (site.css sets the same in its role tokens), and the families every page
   // already loads with their weights (the Google Fonts <link>s in each page's head). tools/apply_edits.py rewrites
   // these two lines when Anid applies font edits, so the editor's "default" always matches the page.
@@ -17,7 +17,7 @@
   var ROLES = ["heading", "banner", "pagebanner", "body", "quote", "number", "label", "button", "pillar"];
   // Text sizes in percent: the whole site, then each role (site.css's --size-* tokens hold the same). tools/apply_edits.py
   // rewrites this line when Anid applies size edits, so the editor's "default" always matches the page.
-  var SIZE_DEFAULTS = { site: 100, heading: 115, banner: 100, pagebanner: 100, body: 100, quote: 100, number: 100, label: 105, button: 95, pillar: 120 };
+  var SIZE_DEFAULTS = { site: 100, heading: 125, banner: 115, pagebanner: 120, body: 100, quote: 100, number: 100, label: 105, button: 95, pillar: 120 };
   var EDITS_KEY = "dg-edits-v1";
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }

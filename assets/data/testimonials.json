@@ -1,6 +1,6 @@
 {
- "rev": 2,
- "secondsPerQuote": "auto",
+ "rev": 3,
+ "secondsPerQuote": 4,
  "note": "Seed for the testimonial carousels. Lyndsey's changes are an overlay in her edits file; tools/apply_edits.py merges them here and bumps rev. Since rev 2, Home shows eight of DG's full quotes, word for word; the shortened quotes stay in the bank, hidden.",
  "items": [
   {
